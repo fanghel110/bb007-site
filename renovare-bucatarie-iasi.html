@@ -196,7 +196,7 @@
       .ba .tag{
         position:absolute;top:14px;z-index:3;background:rgba(22,22,21,.85);color:var(--stone);
         font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-        padding:7px 12px;border-radius:8px;
+        padding:7px 12px;border-radius:8px;pointer-events:none;white-space:nowrap;
       }
       .ba .tag.before{left:14px}
       .ba .tag.after{right:14px;color:#171512;background:var(--gold)}
@@ -447,16 +447,16 @@
       <div class="wrap">
         <div class="ba" id="baBox">
           <img src="img/inainte-bucatarie.webp" alt="Bucătărie veche, înainte de renovare: mobilier uzat și finisaje din anii '90" />
-          <div class="after-wrap" id="baAfter">
+          <div class="after-wrap" id="baAfter" style="clip-path:inset(0 0 0 50%)">
             <img src="img/dupa-bucatarie.webp" alt="Aceeași bucătărie după renovare, în vizualizare: mobilier închis la culoare, piatră bej, accesorii aurii periate" id="baAfterImg" />
           </div>
-          <span class="tag before">Înainte</span>
-          <span class="tag after">După — vizualizare</span>
-          <div class="divider" id="baDivider"></div>
-          <div class="knob" id="baKnob" aria-hidden="true">
+          <span class="tag before">ÎNAINTE DE RENOVARE</span>
+          <span class="tag after">DUPĂ RENOVARE — VIZUALIZARE</span>
+          <div class="divider" id="baDivider" style="left:50%"></div>
+          <div class="knob" id="baKnob" aria-hidden="true" style="left:50%">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
           </div>
-          <input type="range" id="baRange" min="0" max="100" value="58" step="0.1" aria-label="Compară imaginea înainte și după renovare" />
+          <input type="range" id="baRange" min="0" max="100" value="50" step="0.1" aria-label="Compară imaginea înainte și după renovare" />
         </div>
         <p class="ba-note"><strong>Să fim sinceri:</strong> imaginea „după" este o vizualizare de prezentare, în stilul oficial B&amp;B 007 — așa poate arăta bucătăria ta. Lucrările reale, fotografiate în șantier, sunt în galerie.</p>
       </div>
@@ -797,17 +797,53 @@
       var divider = document.getElementById('baDivider');
       var knob = document.getElementById('baKnob');
       var range = document.getElementById('baRange');
+      var tagBefore = box.querySelector('.tag.before');
+      var tagAfter = box.querySelector('.tag.after');
       function syncAfterWidth() {
         afterImg.style.width = box.clientWidth + 'px';
+      }
+      function syncTags(pct) {
+        var w = box.clientWidth || 0;
+        var divPx = (pct / 100) * w;
+        /* The BEFORE label belongs to the left half: clip away any part of
+           it that would spill past the divider onto the AFTER image. */
+        if (tagBefore) {
+          var bw = tagBefore.offsetWidth || 0;
+          if (w && bw) {
+            var overB = Math.max(0, Math.min(1, (tagBefore.offsetLeft + bw - divPx) / bw));
+            tagBefore.style.clipPath = 'inset(0 ' + (overB * 100) + '% 0 0)';
+            tagBefore.style.opacity = overB >= 1 ? '0' : '1';
+          } else {
+            tagBefore.style.clipPath = '';
+            tagBefore.style.opacity = pct < 28 ? '0' : '1';
+          }
+        }
+        /* The AFTER label belongs to the right half: clip away any part of
+           it that the divider has already passed over. */
+        if (tagAfter) {
+          var aw = tagAfter.offsetWidth || 0;
+          if (w && aw) {
+            var overA = Math.max(0, Math.min(1, (divPx - tagAfter.offsetLeft) / aw));
+            tagAfter.style.clipPath = 'inset(0 0 0 ' + (overA * 100) + '%)';
+            tagAfter.style.opacity = overA >= 1 ? '0' : '1';
+          } else {
+            tagAfter.style.clipPath = '';
+            tagAfter.style.opacity = pct > 72 ? '0' : '1';
+          }
+        }
       }
       function setBA(pct) {
         pct = Math.max(0, Math.min(100, pct));
         after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
         divider.style.left = pct + '%';
         knob.style.left = pct + '%';
+        syncTags(pct);
       }
       range.addEventListener('input', function () { setBA(parseFloat(range.value)); });
-      window.addEventListener('resize', syncAfterWidth);
+      window.addEventListener('resize', function () { syncAfterWidth(); setBA(parseFloat(range.value)); });
+      document.querySelectorAll('.langbar button').forEach(function (b) {
+        b.addEventListener('click', function () { setTimeout(function () { setBA(parseFloat(range.value)); }, 0); });
+      });
       syncAfterWidth();
       setBA(parseFloat(range.value));
     })();
