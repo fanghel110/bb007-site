@@ -851,7 +851,9 @@
             var img = fig.querySelector('img');
             lbImg.src = img.src;
             lbImg.alt = img.alt;
-            lbCap.textContent = (fig.getAttribute('data-cap') || '') + ' — ' + (fig.getAttribute('data-sub') || '');
+            var lbC = fig.getAttribute('data-cap') || ''; var lbS = fig.getAttribute('data-sub') || '';
+        if (lbS && lbS.indexOf(lbC) === 0) { lbS = lbS.slice(lbC.length).replace(/^[\s—–-]+/, ''); }
+        lbCap.textContent = lbS ? lbC + ' — ' + lbS : lbC;
             lb.classList.add('open');
             lbClose.focus();
           }
@@ -925,7 +927,7 @@
     </script>
   
 
-<a class="sms-float" href="sms:+40764677777?&body=Bun%C4%83%20ziua!%20Doresc%20o%20evaluare%20gratuit%C4%83%20pentru%20o%20renovare." aria-label="Trimite SMS">
+<a class="sms-float" href="sms:+40764677777&body=Bun%C4%83%20ziua!%20Doresc%20o%20evaluare%20gratuit%C4%83%20pentru%20o%20renovare." aria-label="Trimite SMS">
   <svg viewBox="0 0 24 24" width="28" height="28" fill="#161615" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
 </a>
 </body>
