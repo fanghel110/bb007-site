@@ -389,6 +389,19 @@
       .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
       footer .zones{margin:14px 0 4px}
       footer .socials{margin-top:14px}
+
+      /* --- Niveluri de preț (adăugat 28 dec) --- */
+      .tiers{display:grid;gap:18px;margin-top:30px}
+      .tier{border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;background:var(--ink-3);display:flex;flex-direction:column}
+      .tier.featured{border-color:var(--gold);background:var(--ink)}
+      .tier h3{font-size:1.55rem}
+      .tier .t-price{font-family:"Cormorant Garamond",serif;font-size:1.85rem;font-weight:700;color:var(--gold-soft);margin-top:10px;line-height:1.1}
+      .tier .t-dur{color:var(--muted);font-size:.88rem;margin-top:4px}
+      .tier ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+      .tier ul li{display:flex;gap:10px;font-size:.95rem;color:var(--muted);align-items:flex-start;line-height:1.5}
+      .tier ul li svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--gold)}
+      @media(min-width:900px){ .tiers{grid-template-columns:repeat(3,1fr)} }
+      .tiers-note{margin-top:18px;color:var(--muted);font-size:.93rem;max-width:48rem}
     </style>
   </head>
   <body id="sus">
@@ -516,6 +529,47 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Fără costuri ascunse.</b> <span>Dacă apare ceva neprevăzut, se discută și se aprobă înainte, nu după.</span></div></li>
         </ul>
       </div>
+      <div class="wrap">
+        <div class="tiers">
+        <article class="tier">
+          <h3>Baie Esențială</h3>
+          <p class="t-price">de la 2.500 € manoperă</p>
+          <p class="t-dur">≈ 10–15 zile</p>
+          <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Renovare completă, de la demolare la predare</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Instalații sanitare și electrice refăcute complet</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Hidroizolație pe toată suprafața udă</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Placări standard executate corect — gresie și faianță clasice</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Obiecte sanitare și baterii din gama standard</span></li>
+          </ul>
+        </article>
+        <article class="tier featured">
+          <h3>Baie Premium</h3>
+          <p class="t-price">de la 3.500 € manoperă</p>
+          <p class="t-dur">≈ 12–18 zile</p>
+          <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Tot ce include nivelul Esențială</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Finisaje premium — plăci de calitate superioară, formate mari</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Modele de placare dificile: spic, mozaic, subway</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Obiecte sanitare și baterii la alegere superioară</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>WC suspendat și mobilier de baie la comandă</span></li>
+          </ul>
+        </article>
+        <article class="tier">
+          <h3>Baie Premium+</h3>
+          <p class="t-price">de la 4.500 € manoperă</p>
+          <p class="t-dur">≈ 15–20 de zile</p>
+          <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Standard de hotel, în fiecare detaliu</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Plăci de format mare, inclusiv piatră și efect de piatră</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Duș walk-in cu rigolă și paravan de sticlă</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Detalii la comandă: nișe iluminate, mobilier pe măsură</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Încălzire în pardoseală și iluminat de atmosferă</span></li>
+          </ul>
+        </article>
+        </div>
+        <p class="tiers-note">Prețurile sunt de manoperă, pentru o baie completă. Materialele se aleg împreună cu clientul; devizul exact, pe etape, îl primești în 48 de ore după evaluarea gratuită.</p>
+      </div>
     </section>
 
     <section>
@@ -532,6 +586,7 @@
         <div class="why-item">
           <h3>Garanție scrisă</h3>
           <p>Garanția lucrării urmează materialele folosite; extinderile de garanție se pot stabili în scris, transparent, înainte de start.</p>
+          <p style="margin-top:10px"><a href="garantie.html" style="color:var(--gold-soft);font-weight:700;text-decoration:none">Garanția, pe larg →</a></p>
         </div>
         <div class="why-item">
           <h3>Echipă cu experiență</h3>
