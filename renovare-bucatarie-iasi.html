@@ -431,8 +431,8 @@
           </div>
         </div>
         <figure class="hero-photo" style="margin:0">
-          <img src="img/hero.webp" alt="Lucrare B&amp;B 007 — renovări premium în Iași" />
-          <figcaption>LUCRARE REALĂ · B&amp;B 007</figcaption>
+          <img src="img/hero.webp" alt="Vizualizare de prezentare B&amp;B 007 — renovări premium în Iași" />
+          <figcaption>VIZUALIZARE · B&amp;B 007</figcaption>
         </figure>
       </div>
             <div class="wrap">
@@ -442,6 +442,25 @@
           <div class="fact"><b>Deviz clar</b><span>pe etape, înainte de începere</span></div>
           <div class="fact"><b>Garanție scrisă</b><span>urmează garanția materialelor</span></div>
         </div>
+      </div>
+    </section>
+
+    <section class="ba-sec">
+      <div class="wrap">
+        <div class="ba" id="baBox">
+          <img src="img/inainte-bucatarie.webp" alt="Bucătărie veche, înainte de renovare: mobilier uzat și finisaje din anii '90" />
+          <div class="after-wrap" id="baAfter">
+            <img src="img/dupa-bucatarie.webp" alt="Aceeași bucătărie după renovare, în vizualizare: mobilier închis la culoare, piatră bej, accesorii aurii periate" id="baAfterImg" />
+          </div>
+          <span class="tag before">Înainte</span>
+          <span class="tag after">După — vizualizare</span>
+          <div class="divider" id="baDivider"></div>
+          <div class="knob" id="baKnob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+          </div>
+          <input type="range" id="baRange" min="0" max="100" value="58" step="0.1" aria-label="Compară imaginea înainte și după renovare" />
+        </div>
+        <p class="ba-note"><strong>Să fim sinceri:</strong> imaginea „după" este o vizualizare de prezentare, în stilul oficial B&amp;B 007 — așa poate arăta bucătăria ta. Lucrările reale, fotografiate în șantier, sunt în galerie.</p>
       </div>
     </section>
 
@@ -769,6 +788,30 @@
   }
  ]
 }
+  </script>
+  <script>
+    (function () {
+      /* ---- Before / after slider ---- */
+      var box = document.getElementById('baBox');
+      var after = document.getElementById('baAfter');
+      var afterImg = document.getElementById('baAfterImg');
+      var divider = document.getElementById('baDivider');
+      var knob = document.getElementById('baKnob');
+      var range = document.getElementById('baRange');
+      function syncAfterWidth() {
+        afterImg.style.width = box.clientWidth + 'px';
+      }
+      function setBA(pct) {
+        pct = Math.max(0, Math.min(100, pct));
+        after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+        divider.style.left = pct + '%';
+        knob.style.left = pct + '%';
+      }
+      range.addEventListener('input', function () { setBA(parseFloat(range.value)); });
+      window.addEventListener('resize', syncAfterWidth);
+      syncAfterWidth();
+      setBA(parseFloat(range.value));
+    })();
   </script>
   </body>
 </html>
