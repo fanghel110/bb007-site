@@ -356,6 +356,16 @@
 .sms-float{position:fixed;right:16px;bottom:calc(84px + var(--bottom-pad, 0px));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);text-decoration:none}
 .sms-float:active{transform:scale(.94)}
 @media(min-width:900px){.sms-float{bottom:24px}}
+
+/* --- Header mobil: două rânduri, fără suprapuneri (reparație 28 dec) --- */
+@media(max-width:760px){
+  .bar{flex-wrap:wrap;row-gap:8px;column-gap:10px}
+  .brand{order:1;flex:1 1 auto;min-width:0}
+  .brand .bsub{white-space:normal;letter-spacing:.14em}
+  .callbtn{order:2;margin-left:auto}
+  .langbar{order:3;width:100%;margin-left:0;justify-content:flex-end}
+  .langbar button{min-width:52px}
+}
 </style>
   <script type="application/ld+json">
 {
