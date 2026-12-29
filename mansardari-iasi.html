@@ -421,6 +421,22 @@
   ]
 }
 </script>
+    <style>
+      /* --- Convertor € -> lei + pagini de cost (adaugat 29 dec) --- */
+      .eur-lei{display:block;font-family:"Manrope",sans-serif;font-size:.55em;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+      .price-big .eur-lei{font-size:.30em}
+      td .eur-lei{font-size:.85em}
+      .eur-note{margin-top:14px;color:var(--muted);font-size:.88rem;max-width:48rem}
+      .calc-lei{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:700;color:var(--stone);margin-top:4px}
+      .cost-table-wrap{overflow-x:auto;margin-top:26px}
+      .cost-table{width:100%;border-collapse:collapse;font-size:.98rem;min-width:560px}
+      .cost-table th,.cost-table td{border:1px solid var(--line);padding:13px 14px;text-align:left;vertical-align:top}
+      .cost-table th{font-family:"Cormorant Garamond",serif;font-size:1.18rem;color:var(--gold-soft);background:var(--ink-2)}
+      .cost-table td{color:var(--muted)}
+      .cost-table td b{color:var(--text)}
+      .t-excl{margin-top:14px;font-size:.9rem;color:var(--muted)}
+      .t-excl b{color:var(--stone)}
+    </style>
 </head>
   <body id="sus">
     <header>
@@ -540,7 +556,7 @@
       <div class="wrap price-grid">
         <div>
           <hr class="rule" />
-          <p class="price-big">de la 6.000 €</p>
+          <p class="price-big" data-eur="6000">de la 6.000 €</p>
           <p style="margin-top:14px;color:var(--muted);max-width:26rem">Manoperă pentru o mansardare completă. Prețul final depinde de suprafață și de stadiul podului și se stabilește în devizul scris, pe etape, înainte de începere.</p>
         </div>
         <ul class="price-list">
@@ -555,7 +571,7 @@
         <div class="tiers">
         <article class="tier">
           <h3>Mansardă locuibilă</h3>
-          <p class="t-price">de la 6.000 € manoperă</p>
+          <p class="t-price" data-eur="6000">de la 6.000 € manoperă</p>
           <p class="t-dur">≈ 4–6 săptămâni</p>
           <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Transformarea podului în spațiu de locuit complet</span></li>
@@ -567,7 +583,7 @@
         </article>
         <article class="tier featured">
           <h3>Mansardă Premium</h3>
-          <p class="t-price">de la 8.500 € manoperă</p>
+          <p class="t-price" data-eur="8500">de la 8.500 € manoperă</p>
           <p class="t-dur">≈ 6–8 săptămâni</p>
           <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Tot ce include nivelul Locuibilă</span></li>
@@ -579,7 +595,7 @@
         </article>
         <article class="tier">
           <h3>Apartament complet la mansardă</h3>
-          <p class="t-price">de la 12.000 € manoperă</p>
+          <p class="t-price" data-eur="12000">de la 12.000 € manoperă</p>
           <p class="t-dur">≈ 8–12 săptămâni</p>
           <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Spațiu de locuit independent: dormitor, baie și chicinetă sau bucătărie</span></li>
@@ -591,6 +607,8 @@
         </article>
         </div>
         <p class="tiers-note">Prețurile sunt de manoperă, pentru o mansardare completă. Materialele se aleg împreună cu clientul; devizul exact, pe etape, îl primiți în 48 de ore lucrătoare după evaluarea gratuită. Provilla Builders S.R.L. nu este înregistrată în scopuri de TVA, așa că la prețurile de manoperă nu se adaugă TVA. Evaluarea la fața locului este gratuită în Iași și în localitățile din zona noastră de lucru; pentru alte localități stabilim împreună, înainte de deplasare, dacă deplasarea costă ceva.</p>
+        <p class="eur-note" data-eur-note hidden>Echivalent orientativ în lei, la cursul BNR al zilei ({rate} lei/€, {date}). Prețurile din contract sunt în euro.</p>
+        <p style="margin-top:12px"><a href="cat-costa-mansardarea-iasi.html" style="color:var(--gold-soft);font-weight:700;text-decoration:none">Cât costă, concret →</a></p>
       </div>
     </section>
 
@@ -800,6 +818,7 @@
  ]
 }
   </script>
+  <script src="eur-lei.js" defer></script>
   <script data-goatcounter="https://bb007.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
