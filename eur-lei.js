@@ -69,7 +69,7 @@
     function checked(id) { var c = document.getElementById(id); return !!(c && c.checked); }
     var r = window.BB_CALC.compute(
       t.getAttribute("data-t"), l.getAttribute("data-l"), parseInt(a.value, 10),
-      { inst: checked("calcExInst"), pereti: checked("calcExPereti"), pard: checked("calcExPard") }
+      { pard: checked("calcExPard") }
     );
     if (!r) return;
     leiEl.textContent = leiText(r.low, r.high);
