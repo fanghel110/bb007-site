@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="B&B 007 — renovări complete de băi și bucătării în Iași, mansardări premium și renovări integrale. 25+ ani de construcții în Anglia. Deviz scris pe etape în 48 de ore. Tel: 0764 677 777" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>B&B 007 — Băi &amp; Bucătării · Renovări premium în Iași</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --ink:#161615;
+        --ink-2:#1e1e1b;
+        --ink-3:#26261f;
+        --gold:#b6935b;
+        --gold-soft:#c9a86f;
+        --stone:#d8c9ae;
+        --paper:#efe9db;
+        --paper-2:#e6ddc9;
+        --text:#ece7db;
+        --muted:#b6ae9c;
+        --line:rgba(216,201,174,.18);
+        --line-dark:rgba(22,22,21,.14);
+        --radius:14px;
+        --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--ink);
+        color:var(--text);
+        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:16px;
+        line-height:1.6;
+        padding-bottom:var(--bottom-pad);
+      }
+      h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+      p{margin:0}
+      a{color:inherit}
+      img{display:block;max-width:100%}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+      .gold{color:var(--gold-soft)}
+      .rule{width:56px;height:2px;background:var(--gold);border:0;margin:0 0 18px}
+
+      /* ---------- Header ---------- */
+      header{
+        position:sticky;top:0;z-index:40;
+        background:rgba(22,22,21,.92);
+        backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .bar{display:flex;align-items:center;gap:14px;padding:10px 0}
+      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+      .brand img{width:46px;height:46px;border-radius:8px;object-fit:cover}
+      .brand .bname{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;letter-spacing:.02em;line-height:1}
+      .brand .bsub{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-top:3px}
+      nav.main{margin-left:auto;display:none;gap:26px}
+      nav.main a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--text);padding:10px 2px}
+      nav.main a:hover{color:var(--gold-soft)}
+      .callbtn{
+        margin-left:auto;display:inline-flex;align-items:center;gap:9px;
+        background:var(--gold);color:#171512;text-decoration:none;font-weight:800;
+        padding:11px 18px;border-radius:999px;font-size:.95rem;min-height:44px;white-space:nowrap;
+      }
+      .callbtn:hover{background:var(--gold-soft)}
+      .callbtn svg{width:17px;height:17px;flex:none}
+      @media(min-width:900px){ nav.main{display:flex} .callbtn{margin-left:8px} }
+      @media(max-width:480px){
+        .brand .bsub{letter-spacing:.18em;font-size:.62rem;white-space:nowrap}
+        .brand .bname{font-size:1.3rem}
+        .callbtn{padding:11px 14px;font-size:.9rem}
+      }
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;overflow:hidden}
+      .hero-grid{display:grid;gap:0}
+      .hero-copy{padding:52px 0 40px}
+      .hero h1{font-size:clamp(2.5rem,7vw,4.3rem);letter-spacing:.005em}
+      .hero h1 em{font-style:italic;color:var(--gold-soft)}
+      .hero .lede{margin-top:20px;font-size:1.08rem;color:var(--muted);max-width:34rem}
+      .hero .lede strong{color:var(--text)}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:9px;
+        min-height:50px;padding:13px 24px;border-radius:999px;text-decoration:none;
+        font-weight:800;font-size:1rem;border:1px solid transparent;cursor:pointer;
+      }
+      .btn-gold{background:var(--gold);color:#171512}
+      .btn-gold:hover{background:var(--gold-soft)}
+      .btn-ghost{border-color:var(--stone);color:var(--stone);background:transparent}
+      .btn-ghost:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+      .hero-photo{position:relative}
+      .hero-photo img{width:100%;height:100%;object-fit:cover;min-height:300px}
+      .hero-photo figcaption{
+        position:absolute;left:14px;bottom:14px;background:rgba(22,22,21,.82);color:var(--stone);
+        font-size:.78rem;letter-spacing:.06em;padding:7px 12px;border-radius:8px;backdrop-filter:blur(4px);
+      }
+      .facts{
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        display:grid;grid-template-columns:1fr 1fr;
+      }
+      .fact{padding:20px 18px;border-right:1px solid var(--line)}
+      .fact:nth-child(2n){border-right:0}
+      .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .fact b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-weight:700;color:var(--gold-soft);line-height:1.1}
+      .fact span{font-size:.86rem;color:var(--muted)}
+      @media(min-width:900px){
+        .hero-grid{grid-template-columns:1.02fr .98fr;align-items:stretch}
+        .hero-copy{padding:84px 48px 72px 0;display:flex;flex-direction:column;justify-content:center}
+        .facts{grid-template-columns:repeat(4,1fr)}
+        .fact{border-bottom:0!important}
+        .fact:nth-child(2n){border-right:1px solid var(--line)}
+        .fact:last-child{border-right:0}
+      }
+
+      /* ---------- Sections ---------- */
+      section{padding:72px 0}
+      .sec-head{max-width:44rem;margin-bottom:38px}
+      .sec-head h2{font-size:clamp(2rem,5vw,3rem)}
+      .sec-head p{margin-top:14px;color:var(--muted);font-size:1.03rem}
+      .sec-head .rule{margin-bottom:16px}
+
+      /* Services */
+      .svc{border-top:1px solid var(--line)}
+      .svc-row{
+        display:grid;gap:8px;padding:30px 4px;border-bottom:1px solid var(--line);
+      }
+      .svc-num{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);font-weight:700}
+      .svc-row h3{font-size:1.7rem}
+      .svc-row p{color:var(--muted);max-width:44rem}
+      .svc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+      .chip{
+        font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--stone);
+        border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+      }
+      .chip.solid{background:var(--gold);border-color:var(--gold);color:#171512}
+      @media(min-width:820px){
+        .svc-row{grid-template-columns:64px 1fr auto;gap:24px;align-items:start}
+        .svc-meta{flex-direction:column;align-items:flex-end;margin-top:4px}
+      }
+
+      /* Before / after */
+      .ba-sec{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .ba{
+        position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;
+        background:#000;touch-action:none;user-select:none;-webkit-user-select:none;
+      }
+      @media(min-width:820px){ .ba{aspect-ratio:16/10} }
+      .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+      .ba .after-wrap{position:absolute;inset:0;overflow:hidden}
+      .ba .after-wrap img{width:100vw}
+      .ba .divider{
+        position:absolute;top:0;bottom:0;width:2px;background:var(--gold);z-index:3;
+        box-shadow:0 0 0 1px rgba(0,0,0,.35);
+      }
+      .ba .knob{
+        position:absolute;top:50%;z-index:4;transform:translate(-50%,-50%);
+        width:52px;height:52px;border-radius:50%;background:var(--gold);color:#171512;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none;
+      }
+      .ba .knob svg{width:26px;height:26px}
+      .ba .tag{
+        position:absolute;top:14px;z-index:3;background:rgba(22,22,21,.85);color:var(--stone);
+        font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        padding:7px 12px;border-radius:8px;
+      }
+      .ba .tag.before{left:14px}
+      .ba .tag.after{right:14px;color:#171512;background:var(--gold)}
+      .ba input[type="range"]{
+        position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0;
+      }
+      .ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+      .ba-note{margin-top:16px;color:var(--muted);font-size:.92rem;max-width:46rem}
+      .ba-note strong{color:var(--stone)}
+
+      /* Steps */
+      .steps{display:grid;gap:0;border-top:1px solid var(--line)}
+      .step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:24px 4px;border-bottom:1px solid var(--line)}
+      .step .n{
+        width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-soft);
+        display:flex;align-items:center;justify-content:center;
+        font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:700;
+      }
+      .step h3{font-size:1.35rem;margin-bottom:4px}
+      .step p{color:var(--muted);max-width:42rem}
+      @media(min-width:900px){
+        .steps{grid-template-columns:repeat(5,1fr);border-top:0;gap:22px}
+        .step{grid-template-columns:1fr;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;background:var(--ink-2)}
+      }
+
+      /* Real work gallery — light stone section */
+      .real{background:var(--paper);color:var(--ink)}
+      .real .sec-head p{color:#5c564a}
+      .real .rule{background:var(--gold)}
+      .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .gal figure{margin:0;border-radius:var(--radius);overflow:hidden;position:relative;background:var(--paper-2);cursor:zoom-in}
+      .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .45s ease}
+      .gal figure:hover img{transform:scale(1.04)}
+      .gal figcaption{
+        position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;font-size:.92rem;
+        background:linear-gradient(transparent,rgba(10,10,9,.78));
+      }
+      .gal figcaption small{display:block;font-weight:500;font-size:.8rem;color:#e8e2d2}
+      @media(min-width:820px){ .gal{grid-template-columns:repeat(3,1fr)} }
+      .real-note{margin-top:18px;color:#5c564a;font-size:.93rem;max-width:46rem}
+
+      /* Why */
+      .why-grid{display:grid;gap:26px 40px}
+      .why-item{border-top:2px solid var(--gold);padding-top:16px}
+      .why-item h3{font-size:1.4rem;margin-bottom:6px}
+      .why-item p{color:var(--muted);font-size:.97rem}
+      @media(min-width:820px){ .why-grid{grid-template-columns:1fr 1fr 1fr} }
+
+      /* Price & guarantee */
+      .price-sec{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .price-grid{display:grid;gap:34px}
+      .price-big{font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,6vw,3.4rem);color:var(--gold-soft);line-height:1.05}
+      .price-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+      .price-list li{
+        display:flex;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line);align-items:flex-start;
+      }
+      .price-list li:first-child{padding-top:2px}
+      .price-list svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--gold)}
+      .price-list b{color:var(--text)}
+      .price-list span{color:var(--muted)}
+      @media(min-width:900px){ .price-grid{grid-template-columns:.9fr 1.1fr;gap:56px} }
+
+      /* Zone */
+      .zones{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+      .zones .chip{font-size:.9rem;padding:9px 16px}
+      .diaspora{
+        margin-top:28px;border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;background:var(--ink-2);max-width:52rem;
+      }
+      .diaspora h3{font-size:1.4rem;margin-bottom:6px}
+      .diaspora p{color:var(--muted)}
+
+      /* FAQ */
+      .faq{border-top:1px solid var(--line);max-width:52rem}
+      .faq details{border-bottom:1px solid var(--line)}
+      .faq summary{
+        cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+        padding:20px 4px;font-weight:700;font-size:1.05rem;min-height:56px;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary .plus{color:var(--gold);font-size:1.5rem;font-weight:400;flex:none;transition:transform .25s}
+      .faq details[open ] summary .plus{transform:rotate(45deg)}
+      .faq .ans{padding:0 4px 22px;color:var(--muted);max-width:44rem}
+
+      /* Contact */
+      .contact-sec{background:var(--ink-2);border-top:1px solid var(--line)}
+      .contact-grid{display:grid;gap:36px}
+      .phone-big{
+        font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,7vw,3.2rem);font-weight:700;
+        color:var(--gold-soft);text-decoration:none;display:inline-block;line-height:1.1;margin:8px 0 4px;
+      }
+      .contact-lines{color:var(--muted);display:grid;gap:6px;margin-top:14px}
+      .contact-lines a{color:var(--stone)}
+      .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+      .socials a{
+        display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--line);
+        border-radius:999px;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--stone);
+      }
+      .socials a:hover{border-color:var(--gold);color:var(--gold-soft)}
+      form.eval{
+        background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+      }
+      form.eval h3{font-size:1.55rem;margin-bottom:6px}
+      form.eval>p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+      .field{margin-bottom:14px}
+      .field label{display:block;font-size:.85rem;font-weight:700;letter-spacing:.03em;margin-bottom:6px;color:var(--stone)}
+      .field input,.field select,.field textarea{
+        width:100%;background:var(--ink-3);border:1px solid var(--line);border-radius:10px;
+        color:var(--text);padding:12px 14px;min-height:48px;
+      }
+      .field textarea{min-height:96px;resize:vertical}
+      .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+      form.eval .btn{width:100%}
+      .form-note{margin-top:12px;font-size:.84rem;color:var(--muted);text-align:center}
+      @media(min-width:900px){ .contact-grid{grid-template-columns:1fr 1fr;gap:56px} }
+
+      footer{padding:34px 0 110px;color:var(--muted);font-size:.9rem}
+      footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+      @media(min-width:900px){ footer{padding-bottom:40px} }
+
+      /* Sticky mobile call bar */
+      .callbar{
+        position:fixed;left:0;right:0;bottom:0;z-index:50;
+        background:rgba(22,22,21,.96);border-top:1px solid var(--line);
+        padding:10px 14px calc(10px + var(--bottom-pad));
+        display:flex;gap:10px;backdrop-filter:blur(8px);
+      }
+      .callbar a{
+        flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+        border-radius:999px;text-decoration:none;font-weight:800;font-size:.98rem;
+      }
+      .callbar .primary{background:var(--gold);color:#171512}
+      .callbar .secondary{border:1px solid var(--stone);color:var(--stone)}
+      @media(min-width:900px){ .callbar{display:none} }
+
+      /* Lightbox */
+      .lb{
+        position:fixed;inset:0;z-index:80;background:rgba(8,8,7,.94);display:none;
+        align-items:center;justify-content:center;padding:18px;
+      }
+      .lb.open{display:flex}
+      .lb figure{margin:0;max-width:1000px;width:100%}
+      .lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:10px}
+      .lb figcaption{color:var(--stone);text-align:center;margin-top:14px;font-weight:600}
+      .lb button{
+        position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;
+        background:var(--ink-3);color:var(--text);border:1px solid var(--line);font-size:1.3rem;cursor:pointer;
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .gal img{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#sus" aria-label="B&B 007 — începutul paginii">
+          <img src="img/logo.webp" alt="Logo B&B 007 — Băi &amp; Bucătării" width="46" height="46" />
+          <span>
+            <span class="bname">B&amp;B 007</span>
+            <span class="bsub" style="display:block">Băi &amp; Bucătării · Iași</span>
+          </span>
+        </a>
+        <nav class="main" aria-label="Navigare principală">
+          <a href="#servicii">Servicii</a>
+          <a href="#cum-lucram">Cum lucrăm</a>
+          <a href="#lucrari">Lucrări reale</a>
+          <a href="#preturi">Prețuri &amp; garanție</a>
+          <a href="#intrebari">Întrebări</a>
+        </nav>
+        <a class="callbtn" href="tel:+40764677777">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+          0764 677 777
+        </a>
+      </div>
+    </header>
+
+    <main id="sus">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid" style="padding-left:0;padding-right:0;max-width:none">
+          <div class="wrap" style="width:100%">
+            <div class="hero-copy">
+              <hr class="rule" />
+              <h1>Băi și bucătării renovate <em>la standard de hotel</em>, în Iași.</h1>
+              <p class="lede">Renovări complete, făcute de un singur om cu <strong>25 de ani de construcții în Anglia</strong>. Preț scris pe etape, înainte să începem. Un singur responsabil, de la prima măsurătoare la predare.</p>
+              <div class="hero-ctas">
+                <a class="btn btn-gold" href="tel:+40764677777">Sună acum — 0764 677 777</a>
+                <a class="btn btn-ghost" href="#evaluare">Cere evaluare gratuită</a>
+              </div>
+            </div>
+          </div>
+          <figure class="hero-photo" style="margin:0">
+            <img src="img/hero.webp" fetchpriority="high" alt="Vizualizare de baie premium în stilul B&B 007: piatră bej, mobilier închis la culoare, accesorii aurii periate" fetchpriority="high" />
+            <figcaption>Vizualizare de prezentare — stilul B&amp;B 007</figcaption>
+          </figure>
+        </div>
+        <div class="wrap">
+          <div class="facts">
+            <div class="fact"><b>25+ ani</b><span>de construcții în Anglia, cu firme proprii</span></div>
+            <div class="fact"><b>48 de ore</b><span>și ai devizul scris, pe etape</span></div>
+            <div class="fact"><b>de la 2.500 €</b><span>manoperă — cel mai mic preț, pentru o baie completă</span></div>
+            <div class="fact"><b>10–15 zile</b><span>durata aproximativă a unei băi complete</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICII -->
+      <section id="servicii">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>Servicii</h2>
+            <p>Cinci tipuri de lucrări, toate cu același principiu: prețul se știe înainte, pe etape, în scris — nu din ochi și nu la oră.</p>
+          </div>
+          <div class="svc">
+            <article class="svc-row">
+              <div class="svc-num">01</div>
+              <div>
+                <h3>Renovare completă de baie</h3>
+                <p>De la demolare la ultima piesă de mobilier: demontare și evacuare, refacerea instalațiilor sanitare și electrice, hidroizolație profesională pe toată suprafața udă, șapă și nivelare, gresie și faianță — inclusiv modele dificile — obiecte sanitare, mobilier și accesorii.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="chip solid">de la 2.500 € manoperă</span>
+                <span class="chip">≈ 10–15 zile</span>
+              </div>
+            </article>
+            <article class="svc-row">
+              <div class="svc-num">02</div>
+              <div>
+                <h3>Renovare completă de bucătărie</h3>
+                <p>Pregătirea completă a spațiului pentru mobilierul nou: instalații electrice și sanitare repoziționate după proiect, placări, finisaje, pardoseli. Lucrăm coordonat cu montatorul de mobilă, ca totul să se potrivească la milimetru din prima.</p>
+              </div>
+              <div class="svc-meta"><span class="chip">deviz pe etape</span></div>
+            </article>
+            <article class="svc-row">
+              <div class="svc-num">03</div>
+              <div>
+                <h3>Mansardări</h3>
+                <p>Specialitatea noastră premium: transformarea podului nefolosit în spațiu de locuit complet — structură, izolație, instalații, băi de mansardă, finisaje. Experiență directă din Anglia, unde mansardarea e lucrarea clasică a casei.</p>
+              </div>
+              <div class="svc-meta"><span class="chip solid">specialitate premium</span></div>
+            </article>
+            <article class="svc-row">
+              <div class="svc-num">04</div>
+              <div>
+                <h3>Renovări complete de apartamente și case</h3>
+                <p>Când lucrarea e mai mare decât o baie: renovare integrală, pe etape scrise, cu o singură echipă și un singur responsabil de la prima măsurătoare la predare.</p>
+              </div>
+              <div class="svc-meta"><span class="chip">program scris</span></div>
+            </article>
+            <article class="svc-row">
+              <div class="svc-num">05</div>
+              <div>
+                <h3>Finisaje și placări speciale</h3>
+                <p>Gresie și faianță în modele care nu iartă greșeli — spic (herringbone), mozaic de duș, plăci mari, subway — plus rigips și finisaje interioare complete.</p>
+              </div>
+              <div class="svc-meta"><span class="chip">spic · mozaic · plăci mari</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INAINTE / DUPA -->
+      <section class="ba-sec" id="transformare">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>De la baie veche, la baie de hotel</h2>
+            <p>Trage de cursor și vezi diferența. Aceeași încăpere, înainte de renovare și în vizualizarea rezultatului urmărit.</p>
+          </div>
+          <div class="ba" id="baBox">
+            <img loading="lazy" decoding="async" src="img/inainte.webp" alt="Baie veche, înainte de renovare: faianță alb-albastră, cadă și obiecte sanitare uzate" />
+            <div class="after-wrap" id="baAfter">
+              <img loading="lazy" decoding="async" src="img/dupa.webp" alt="Aceeași baie după renovare, în vizualizare: piatră bej, duș walk-in, accesorii aurii" id="baAfterImg" />
+            </div>
+            <span class="tag before">Înainte</span>
+            <span class="tag after">După — vizualizare</span>
+            <div class="divider" id="baDivider"></div>
+            <div class="knob" id="baKnob" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            </div>
+            <input type="range" id="baRange" min="0" max="100" value="58" step="0.1" aria-label="Compară imaginea înainte și după renovare" />
+          </div>
+          <p class="ba-note"><strong>Notă de onestitate:</strong> imaginea „după" este o vizualizare de prezentare, în stilul oficial B&amp;B 007 — așa poate arăta baia ta. Lucrările reale, fotografiate în șantier, sunt în secțiunea de mai jos.</p>
+        </div>
+      </section>
+
+      <!-- CUM LUCRAM -->
+      <section id="cum-lucram">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>Cum lucrăm</h2>
+            <p>Cinci pași clari. Știi de la început cât costă, cât durează și cine răspunde.</p>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="n">1</div><div><h3>Evaluare gratuită</h3><p>Vin la fața locului, măsor și ascult ce vrei. Fără obligații.</p></div></div>
+            <div class="step"><div class="n">2</div><div><h3>Deviz scris în 48 de ore</h3><p>Prețul pe etape, cu operațiile și costul fiecăreia. Știi prețul înainte, nu după.</p></div></div>
+            <div class="step"><div class="n">3</div><div><h3>Program stabilit în scris</h3><p>Când începem, cât durează fiecare etapă și când terminăm — trecute pe hârtie.</p></div></div>
+            <div class="step"><div class="n">4</div><div><h3>Execuție cu raport foto</h3><p>Vezi etapele pe măsură ce avansează — inclusiv dacă ești în diaspora și casa e în Iași.</p></div></div>
+            <div class="step"><div class="n">5</div><div><h3>Predare + garanție în scris</h3><p>Curățenie la final de zi, în fiecare zi. La predare primești garanția pe hârtie.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LUCRARI REALE -->
+      <section class="real" id="lucrari">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>Lucrări reale, din șantier</h2>
+            <p>Fotografii nemodificate din lucrările noastre — placări în spic, mozaic de duș, hidroizolație, mansardări. Apasă pe o fotografie ca s-o vezi mare.</p>
+          </div>
+          <div class="gal" id="gal">
+            <figure data-cap="Placare în spic (herringbone)" data-sub="Faianță subway montată la 45°, model care nu iartă nicio greșeală de aliniere.">
+              <img src="img/lucrare-1.webp" alt="Perete de baie placat cu faianță albă în model spic (herringbone), în curs de montaj" loading="lazy" />
+              <figcaption>Placare în spic<small>Baie, Iași</small></figcaption>
+            </figure>
+            <figure data-cap="Cadă cu placare subway" data-sub="Plăci subway cu brâu decorativ, pe toți pereții zonei ude.">
+              <img src="img/lucrare-2.webp" alt="Baie cu cadă și pereți placați cu faianță subway albă și brâu decorativ" loading="lazy" />
+              <figcaption>Cadă &amp; subway<small>Baie de mansardă</small></figcaption>
+            </figure>
+            <figure data-cap="Mozaic de duș" data-sub="Mozaic mic, montat placă cu placă, cu rosturi uniforme.">
+              <img src="img/lucrare-3.webp" alt="Perete de duș placat cu mozaic închis la culoare, lângă faianță subway albă" loading="lazy" />
+              <figcaption>Mozaic de duș<small>Detaliu de execuție</small></figcaption>
+            </figure>
+            <figure data-cap="Hidroizolație profesională" data-sub="Suprafața udă tratată complet înainte de placare — pasul care nu se vede, dar care ține baia uscată ani de zile.">
+              <img src="img/lucrare-4.webp" alt="Baie în lucru: perete cu hidroizolație portocalie aplicată, alături de placarea cu mozaic și subway" loading="lazy" />
+              <figcaption>Hidroizolație<small>Înainte de placare</small></figcaption>
+            </figure>
+            <figure data-cap="Scară metalică de mansardă" data-sub="Structură și scară pentru transformarea podului în spațiu de locuit.">
+              <img src="img/lucrare-5.webp" alt="Scară metalică într-o mansardă în curs de amenajare" loading="lazy" />
+              <figcaption>Mansardare<small>Structură &amp; scară</small></figcaption>
+            </figure>
+            <figure data-cap="Vilă renovată integral, Copou" data-sub="Renovare completă de vilă în Copou, Iași — de la structură la finisaje.">
+              <img src="img/lucrare-6.webp" alt="Vilă renovată în Copou, Iași, iarna, cu fațada finisată" loading="lazy" />
+              <figcaption>Renovare integrală<small>Vilă, Copou</small></figcaption>
+            </figure>
+          </div>
+          <p class="real-note">Toate fotografiile din această secțiune sunt reale, din șantierele noastre. Vizualizările de prezentare sunt marcate ca atare, mai sus.</p>
+        </div>
+      </section>
+
+      <!-- DE CE -->
+      <section id="de-ce">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>De ce B&amp;B 007</h2>
+          </div>
+          <div class="why-grid">
+            <div class="why-item"><h3>25+ ani în Anglia</h3><p>Restaurări, mansardări, extinderi de la zero și renovări integrale, cu firmele proprii Provilla Ltd și Happy Building Ltd — verificabile oficial.</p></div>
+            <div class="why-item"><h3>Preț știut înainte</h3><p>Nu lucrăm la oră și nu dăm prețuri din ochi. Devizul e scris, pe etape, înainte să atingem un perete.</p></div>
+            <div class="why-item"><h3>Un singur responsabil</h3><p>Nu te plimbi între meșteri. De la măsurătoare la predare răspunde o singură persoană: eu.</p></div>
+            <div class="why-item"><h3>Garanție în scris</h3><p>Garanția lucrării urmează garanția materialelor, cu opțiuni de extindere pe mai mulți ani, stabilite înainte.</p></div>
+            <div class="why-item"><h3>Clienții vorbesc pentru noi</h3><p>Foștii clienți pot fi sunați direct, fără mine de față. Asta spune mai mult decât orice reclamă.</p></div>
+            <div class="why-item"><h3>Curat, în fiecare seară</h3><p>Lucrăm de parcă am locui noi acolo: ordine la final de zi și fără surprize pe parcurs.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRETURI -->
+      <section class="price-sec" id="preturi">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>Prețuri &amp; garanție, pe față</h2>
+          </div>
+          <div class="price-grid">
+            <div>
+              <p style="color:var(--muted)">O baie completă pornește de la — cel mai mic preț:</p>
+              <p class="price-big">2.500 €<br /><span style="font-size:.45em;color:var(--stone)">manoperă · ≈ 10–15 zile</span></p>
+              <p style="color:var(--muted);margin-top:16px;max-width:26rem">2.500 € este prețul minim, de pornire — nu lucrăm sub acest prag pentru o baie completă. Prețul exact depinde de mărime și de finisajele alese. Îl afli după evaluarea gratuită: vin, măsor, și în 48 de ore ai devizul scris pe etape. Așa lucrez de 25 de ani.</p>
+              <div class="hero-ctas"><a class="btn btn-gold" href="#evaluare">Vreau devizul meu</a></div>
+            </div>
+            <ul class="price-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><p><b>Deviz pe etape, în scris.</b> <span>Fiecare etapă cu operațiile și costul ei — plătești pe etape finalizate, nu tot înainte.</span></p></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><p><b>Garanția urmează materialele.</b> <span>Lucrarea e garantată cât sunt garantate materialele folosite.</span></p></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><p><b>Extindere de garanție, la alegere.</b> <span>Vrei mai mulți ani de garanție? Se poate, contra unui procent mic din manoperă (+3–12%), stabilit înainte, în scris.</span></p></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><p><b>Reținere de siguranță.</b> <span>Poți reține 1–3% din valoare până la verificarea finală a lucrării. Corect pentru amândoi.</span></p></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><p><b>Materialele tale sunt binevenite.</b> <span>Lucrăm și cu materialele cumpărate de tine, dacă sunt potrivite lucrării. Dacă nu, îți spun de ce și ce recomand — alegerea rămâne la tine.</span></p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONA -->
+      <section id="zona">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>Zona de lucru</h2>
+            <p>Iași și împrejurimi:</p>
+          </div>
+          <div class="zones">
+            <span class="chip">Copou</span><span class="chip">Iași — toate cartierele</span><span class="chip">Bucium</span>
+            <span class="chip">Miroslava</span><span class="chip">Valea Lupului</span><span class="chip">Tomești</span><span class="chip">Breazu</span>
+          </div>
+          <div class="diaspora">
+            <h3>Ești în diaspora, iar casa e în Iași?</h3>
+            <p>Renovăm la distanță, cu raport foto și video la fiecare etapă — vezi tot ce se întâmplă în casa ta, de oriunde ai fi. Devizul, programul și garanția rămân în scris, ca la orice lucrare.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="intrebari" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <hr class="rule" />
+            <h2>Întrebări frecvente</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Cât costă o baie? <span class="plus" aria-hidden="true">+</span></summary>
+              <p class="ans">Depinde de mărime și finisaje. Ca reper: o baie completă pornește de la 2.500 € manoperă — acesta este cel mai mic preț, prețul minim de pornire. Exact afli după evaluarea gratuită — vin, măsor, și în 48 de ore ai devizul scris pe etape. Fără preț din ochi.</p>
+            </details>
+            <details>
+              <summary>În cât timp începeți? <span class="plus" aria-hidden="true">+</span></summary>
+              <p class="ans">Depinde de agenda curentă. La evaluare îți spun exact când pot începe și cât durează fiecare etapă — în scris.</p>
+            </details>
+            <details>
+              <summary>Dați garanție? <span class="plus" aria-hidden="true">+</span></summary>
+              <p class="ans">Da. Garanția lucrării urmează garanția materialelor folosite. Dacă vrei mai mulți ani, se poate, contra unui procent mic din manoperă — stabilim înainte, în scris.</p>
+            </details>
+            <details>
+              <summary>Lucrați și cu materialele mele? <span class="plus" aria-hidden="true">+</span></summary>
+              <p class="ans">Da, dacă sunt potrivite lucrării. Dacă nu sunt potrivite, îți spun de ce și ce recomand, iar alegerea rămâne la tine.</p>
+            </details>
+            <details>
+              <summary>Sunteți din Iași? <span class="plus" aria-hidden="true">+</span></summary>
+              <p class="ans">Da, lucrez din Iași (Copou), după 25 de ani de construcții în Anglia.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact-sec" id="evaluare">
+        <div class="wrap">
+          <div class="contact-grid">
+            <div>
+              <hr class="rule" />
+              <h2 style="font-size:clamp(2rem,5vw,3rem)">Cere evaluarea gratuită</h2>
+              <p style="color:var(--muted);margin-top:14px;max-width:28rem">Cel mai rapid e telefonul. Sună-mă și stabilim vizita la fața locului — măsurătorile și devizul pe etape sunt gratuite.</p>
+              <a class="phone-big" href="tel:+40764677777">0764 677 777</a>
+              <p style="color:var(--muted);font-size:.85rem;margin-top:6px">Florin Anghel · B&amp;B 007, Copou, Iași</p>
+              <div class="contact-lines">
+                <span>Email: <a href="mailto:fanghel110@gmail.com">fanghel110@gmail.com</a></span>
+                <span>Program: luni–vineri, 08:00–18:00</span>
+                <span>Evaluare gratuită la fața locului + deviz scris pe etape în 48 de ore.</span>
+              </div>
+              <div class="socials">
+                <a href="https://www.facebook.com/profile.php?id=61597804574477" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.youtube.com/@BB007Iasi" target="_blank" rel="noopener">YouTube · @BB007Iasi</a>
+                <a href="https://www.tiktok.com/@bb007iasi" target="_blank" rel="noopener">TikTok · @bb007iasi</a>
+                <a href="https://www.instagram.com/fanghel110" target="_blank" rel="noopener">Instagram · @fanghel110</a>
+              </div>
+            </div>
+            <form class="eval" id="evalForm">
+              <h3>Scrie-mi despre lucrarea ta</h3>
+              <p>Completezi formularul, iar mesajul se deschide gata scris în emailul tău, către mine. Sau sună direct — e mai rapid.</p>
+              <div class="field">
+                <label for="f-nume">Numele tău</label>
+                <input id="f-nume" name="nume" type="text" autocomplete="name" placeholder="ex. Andrei Popescu" required />
+              </div>
+              <div class="field">
+                <label for="f-tel">Telefonul tău</label>
+                <input id="f-tel" name="telefon" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" required />
+              </div>
+              <div class="field">
+                <label for="f-tip">Ce vrei să renovăm?</label>
+                <select id="f-tip" name="tip">
+                  <option>Baie completă</option>
+                  <option>Bucătărie completă</option>
+                  <option>Mansardare</option>
+                  <option>Apartament / casă complet</option>
+                  <option>Finisaje / placări speciale</option>
+                  <option>Altceva</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-mesaj">Detalii (zonă, mărime, când ai vrea să începem)</label>
+                <textarea id="f-mesaj" name="mesaj" placeholder="ex. Baie de 5 mp în Copou, aș vrea să începem în februarie…"></textarea>
+              </div>
+              <button class="btn btn-gold" type="submit">Trimite cererea prin email</button>
+              <p class="form-note">Se deschide aplicația ta de email, cu mesajul completat. Nu se trimite nimic fără tine.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span><strong style="color:var(--stone)">B&amp;B 007 — Băi &amp; Bucătării</strong> · Copou, Iași</span>
+        <span><a href="tel:+40764677777" style="color:var(--gold-soft);font-weight:700;text-decoration:none">0764 677 777</a> · <a href="mailto:fanghel110@gmail.com" style="color:var(--muted)">fanghel110@gmail.com</a></span>
+      </div>
+    </footer>
+
+    <div class="callbar" role="navigation" aria-label="Apelare rapidă">
+      <a class="primary" href="tel:+40764677777">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+        Sună acum
+      </a>
+      <a class="secondary" href="#evaluare">Evaluare gratuită</a>
+    </div>
+
+    <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografie mărită">
+      <button type="button" id="lbClose" aria-label="Închide">✕</button>
+      <figure>
+        <img id="lbImg" alt="" />
+        <figcaption id="lbCap"></figcaption>
+      </figure>
+    </div>
+
+    <script>
+      (function () {
+        /* ---- Before / after slider ---- */
+        var box = document.getElementById('baBox');
+        var after = document.getElementById('baAfter');
+        var afterImg = document.getElementById('baAfterImg');
+        var divider = document.getElementById('baDivider');
+        var knob = document.getElementById('baKnob');
+        var range = document.getElementById('baRange');
+        function syncAfterWidth() {
+          afterImg.style.width = box.clientWidth + 'px';
+        }
+        function setBA(pct) {
+          pct = Math.max(0, Math.min(100, pct));
+          after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+          divider.style.left = pct + '%';
+          knob.style.left = pct + '%';
+        }
+        range.addEventListener('input', function () { setBA(parseFloat(range.value)); });
+        window.addEventListener('resize', syncAfterWidth);
+        syncAfterWidth();
+        setBA(parseFloat(range.value));
+
+        /* ---- Lightbox ---- */
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lbImg');
+        var lbCap = document.getElementById('lbCap');
+        var lbClose = document.getElementById('lbClose');
+        document.querySelectorAll('#gal figure').forEach(function (fig) {
+          fig.setAttribute('tabindex', '0');
+          fig.setAttribute('role', 'button');
+          fig.setAttribute('aria-label', 'Mărește fotografia: ' + (fig.getAttribute('data-cap') || ''));
+          function open() {
+            var img = fig.querySelector('img');
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lbCap.textContent = (fig.getAttribute('data-cap') || '') + ' — ' + (fig.getAttribute('data-sub') || '');
+            lb.classList.add('open');
+            lbClose.focus();
+          }
+          fig.addEventListener('click', open);
+          fig.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+        });
+        function closeLb() { lb.classList.remove('open'); lbImg.src = ''; }
+        lbClose.addEventListener('click', closeLb);
+        lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+        /* ---- Evaluation form -> prefilled email ---- */
+        document.getElementById('evalForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nume = document.getElementById('f-nume').value.trim();
+          var tel = document.getElementById('f-tel').value.trim();
+          var tip = document.getElementById('f-tip').value;
+          var mesaj = document.getElementById('f-mesaj').value.trim();
+          var subject = 'Cerere evaluare gratuită — ' + tip + ' (site B&B 007)';
+          var body = 'Bună ziua,\n\nNume: ' + nume + '\nTelefon: ' + tel +
+            '\nLucrare dorită: ' + tip + '\n\nDetalii:\n' + (mesaj || '—') +
+            '\n\nAștept evaluarea gratuită și devizul pe etape. Mulțumesc!';
+          window.location.href = 'mailto:fanghel110@gmail.com?subject=' +
+            encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        });
+      })();
+    </script>
+  </body>
+</html>
