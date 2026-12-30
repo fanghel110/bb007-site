@@ -127,6 +127,30 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bb007.ro/blog.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bb007.ro/blog-deviz-cinstit-pe-etape.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bb007.ro/blog-lista-completa-te-apara.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bb007.ro/blog-un-singur-client-dosarul-lucrarii.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bb007.ro/confidentialitate.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
