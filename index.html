@@ -1271,6 +1271,10 @@
                   </div>
                   <input type="checkbox" id="calcBotcheck" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
                   <p class="calc-lead-status" id="calcLeadStatus" role="status" aria-live="polite" hidden></p>
+                <div style="margin-top:16px;text-align:center">
+                  <p style="margin:0 0 8px"><strong>Vrei devizul exact, pe etape, pentru lucrarea ta?</strong></p>
+                  <button type="button" class="btn btn-gold" id="calcToForm">Cere devizul exact →</button>
+                </div>
                 </div>
               </div>
             </div>
@@ -1568,7 +1572,19 @@
   </div>
 </section>
       <!-- Blog -->
-      <section id="blog" style="padding-top:0">
+      <section id="inspiratie" style="padding-top:0">
+      <div class="wrap">
+        <h2>Inspirație pentru baia și bucătăria ta</h2>
+        <p>Fotografii de inspirație, în stilul în care lucrăm — ca să-ți faci o imagine despre ce se poate. Lucrările executate de noi, cu fotografii reale din șantier, sunt în secțiunea <a class="glink" href="#lucrari">Lucrări reale</a>.</p>
+        <div class="insp-grid">
+          <figure class="insp-wide"><img src="img/insp-hero.webp" alt="Baie luminoasă cu duș walk-in din sticlă, travertin și detalii aurii — fotografie de inspirație" loading="lazy" /><figcaption>Fotografie de inspirație</figcaption></figure>
+          <figure><img src="img/insp-baie-dublu.webp" alt="Baie cu lavoar dublu, cadă și duș walk-in — fotografie de inspirație" loading="lazy" /><figcaption>Fotografie de inspirație</figcaption></figure>
+          <figure><img src="img/insp-bucatarie-insula.webp" alt="Bucătărie cu insulă de marmură — fotografie de inspirație" loading="lazy" /><figcaption>Fotografie de inspirație</figcaption></figure>
+          <figure><img src="img/insp-banner.webp" alt="Bucătărie deschisă, luminoasă, cu insulă — fotografie de inspirație" loading="lazy" /><figcaption>Fotografie de inspirație</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="blog" style="padding-top:0">
         <div class="wrap">
           <div class="sec-head">
             <hr class="rule" />
@@ -1579,6 +1595,7 @@
         </div>
       </section>
 
+<section class="bb-cta"><div class="bb-cta-in"><h2>Ai un proiect în minte?</h2><p>Discuția de evaluare e gratuită și fără obligații. Primești un deviz clar, pe etape, înainte de începere — și un singur responsabil, de la prima măsurătoare la predare.</p><div class="bb-btns"><a class="bb-gold" href="tel:+40764677777">Sună acum — 0764 677 777</a><a class="bb-ghost" href="#evaluare">Cere evaluare gratuită</a></div></div></section>
 <footer>
       <div class="wrap">
         <span><strong style="color:var(--stone)"><span data-i18n="k138">B&amp;B 007 — Băi &amp; Bucătării</span></strong> <span data-i18n="k139">· Copou, Iași</span></span>
@@ -1760,6 +1777,7 @@
             if (res === 'sent') {
               if (statusEl) statusEl.textContent = window.__bbT('k318');
               document.getElementById('evalForm').reset();
+              setTimeout(function () { window.location.href = 'multumim.html'; }, 900);
             } else if (statusEl) {
               statusEl.textContent = window.__bbT('k319');
             }
@@ -1976,5 +1994,58 @@
 </a>
 <script src="eur-lei.js" defer></script>
   <script data-goatcounter="https://florin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.bb-bar{display:none}
+@media (max-width:860px){
+ .bb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#161615;border-top:2px solid #B6935B;font-family:inherit}
+ .bb-bar a{flex:1;text-align:center;padding:14px 6px;font-weight:700;font-size:15px;text-decoration:none}
+ .bb-bar .bb-call{color:#D8C9AE}
+ .bb-bar .bb-form{background:#B6935B;color:#161615}
+ body{padding-bottom:52px}
+}
+.bb-cta{background:#161615;color:#f3ede2;padding:44px 18px;text-align:center}
+.bb-cta h2{color:#D8C9AE;margin:0 0 10px;font-size:26px}
+.bb-cta p{max-width:640px;margin:0 auto 20px;line-height:1.55;color:#e8e0cf}
+.bb-cta .bb-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bb-cta a{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.bb-cta .bb-gold{background:#B6935B;color:#161615}
+.bb-cta .bb-ghost{border:1px solid #B6935B;color:#D8C9AE}
+.bb-pop{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(420px,92vw);background:#1d1d1b;color:#f3ede2;border:1px solid #B6935B;border-radius:12px;padding:20px;z-index:9991;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.bb-pop h3{margin:0 28px 8px 0;color:#D8C9AE;font-size:19px}
+.bb-pop p{margin:0 0 14px;line-height:1.5;font-size:15px}
+.bb-pop .bb-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#D8C9AE;font-size:22px;cursor:pointer;line-height:1}
+.bb-pop .bb-btns{display:flex;gap:10px;flex-wrap:wrap}
+.bb-pop a{padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
+.bb-pop .bb-gold{background:#B6935B;color:#161615}
+.bb-pop .bb-ghost{border:1px solid #B6935B;color:#D8C9AE}
+.insp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.insp-grid figure{margin:0}
+.insp-grid img{width:100%;height:230px;object-fit:cover;border-radius:10px;display:block}
+.insp-grid figcaption{font-size:13px;color:#8a8172;margin-top:6px}
+.insp-wide{grid-column:1/-1}
+.insp-wide img{height:340px}
+</style>
+<div class="bb-bar"><a class="bb-call" href="tel:+40764677777">Sună acum — 0764 677 777</a><a class="bb-form" href="#evaluare">Cere ofertă</a></div>
+<div class="bb-pop" id="bbPop" hidden><button class="bb-x" id="bbPopX" aria-label="Închide">×</button><h3>Ai un proiect în minte?</h3><p>Discuția de evaluare e gratuită și fără obligații. Spune-ne ce vrei să schimbi acasă și primești un deviz clar, pe etape.</p><div class="bb-btns"><a class="bb-gold" href="#evaluare">Cere evaluare gratuită</a><a class="bb-ghost" href="tel:+40764677777">Sună acum</a></div></div>
+<script>(function(){try{if(sessionStorage.getItem('bbInvite'))return;setTimeout(function(){var p=document.getElementById('bbPop');if(!p)return;p.hidden=false;sessionStorage.setItem('bbInvite','1');var x=document.getElementById('bbPopX');if(x)x.addEventListener('click',function(){p.hidden=true;});},45000);}catch(e){}})();</script>
+<script>
+(function () {
+  var b = document.getElementById('calcToForm');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var range = document.getElementById('calcRange');
+    var area = document.getElementById('calcAreaOut');
+    var dur = document.getElementById('calcDur');
+    var msg = document.getElementById('f-mesaj');
+    var txt = 'Estimare din calculatorul de pe site: ' + (range ? range.textContent.trim() : '') +
+      (area ? ', suprafata ' + area.textContent.trim() : '') +
+      (dur ? ', durata ' + dur.textContent.trim() : '') +
+      '. Vreau devizul exact, pe etape.';
+    if (msg && !msg.value.trim()) msg.value = txt;
+    var sec = document.getElementById('evaluare');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>
 </body>
 </html>

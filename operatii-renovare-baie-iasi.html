@@ -653,7 +653,8 @@ figure.page-photo figcaption{margin-top:8px;font-size:.8rem;letter-spacing:.08em
       </div>
     </section>
 
-    <footer>
+    <section class="bb-cta"><div class="bb-cta-in"><h2>Ai un proiect în minte?</h2><p>Discuția de evaluare e gratuită și fără obligații. Primești un deviz clar, pe etape, înainte de începere — și un singur responsabil, de la prima măsurătoare la predare.</p><div class="bb-btns"><a class="bb-gold" href="tel:+40764677777">Sună acum — 0764 677 777</a><a class="bb-ghost" href="index.html#evaluare">Cere evaluare gratuită</a></div></div></section>
+<footer>
       <div class="wrap" style="display:block">
         <span><strong style="color:var(--stone)">B&amp;B 007 — Băi &amp; Bucătării</strong> · Copou, Iași</span>
         <div class="zones"><span class="chip">Iași (toate cartierele)</span>
@@ -730,5 +731,37 @@ figure.page-photo figcaption{margin-top:8px;font-size:.8rem;letter-spacing:.08em
  ]
 }
 </script>
+<style>
+.bb-bar{display:none}
+@media (max-width:860px){
+ .bb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#161615;border-top:2px solid #B6935B;font-family:inherit}
+ .bb-bar a{flex:1;text-align:center;padding:14px 6px;font-weight:700;font-size:15px;text-decoration:none}
+ .bb-bar .bb-call{color:#D8C9AE}
+ .bb-bar .bb-form{background:#B6935B;color:#161615}
+ body{padding-bottom:52px}
+}
+.bb-cta{background:#161615;color:#f3ede2;padding:44px 18px;text-align:center}
+.bb-cta h2{color:#D8C9AE;margin:0 0 10px;font-size:26px}
+.bb-cta p{max-width:640px;margin:0 auto 20px;line-height:1.55;color:#e8e0cf}
+.bb-cta .bb-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bb-cta a{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.bb-cta .bb-gold{background:#B6935B;color:#161615}
+.bb-cta .bb-ghost{border:1px solid #B6935B;color:#D8C9AE}
+.bb-pop{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(420px,92vw);background:#1d1d1b;color:#f3ede2;border:1px solid #B6935B;border-radius:12px;padding:20px;z-index:9991;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.bb-pop h3{margin:0 28px 8px 0;color:#D8C9AE;font-size:19px}
+.bb-pop p{margin:0 0 14px;line-height:1.5;font-size:15px}
+.bb-pop .bb-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#D8C9AE;font-size:22px;cursor:pointer;line-height:1}
+.bb-pop .bb-btns{display:flex;gap:10px;flex-wrap:wrap}
+.bb-pop a{padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
+.bb-pop .bb-gold{background:#B6935B;color:#161615}
+.bb-pop .bb-ghost{border:1px solid #B6935B;color:#D8C9AE}
+.insp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.insp-grid figure{margin:0}
+.insp-grid img{width:100%;height:230px;object-fit:cover;border-radius:10px;display:block}
+.insp-grid figcaption{font-size:13px;color:#8a8172;margin-top:6px}
+.insp-wide{grid-column:1/-1}
+.insp-wide img{height:340px}
+</style>
+<div class="bb-bar"><a class="bb-call" href="tel:+40764677777">Sună acum — 0764 677 777</a><a class="bb-form" href="index.html#evaluare">Cere ofertă</a></div>
 </body>
 </html>
