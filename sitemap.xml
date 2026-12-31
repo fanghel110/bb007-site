@@ -165,4 +165,9 @@
   <url>
     <loc>https://bb007.ro/blog-amenajare-mansarda-iasi.html</loc>
   </url>
+  <url>
+    <loc>https://bb007.ro/costuri-renovare-2027.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
