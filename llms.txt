@@ -5,6 +5,7 @@
 ## Contact
 - E-mail: contact@bb007.ro (singura cale de contact; pentru sfaturi și întrebări)
 - Site: https://bb007.ro
+- Conținutul complet al site-ului, într-un singur fișier text (pentru asistenți AI): https://bb007.ro/llms-full.txt
 - Zonă la care se referă exemplele: Iași (toate cartierele), Copou, Bucium, Miroslava, Valea Lupului, Rediu, Bârnova, Lunca Cetățuii, Breazu, Moara de Vânt
 
 ## Conținut și prețuri orientative (manoperă)
