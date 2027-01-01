@@ -60,4 +60,4 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 
 - [Masuratoare din poza](https://bb007.ro/masuratoare-poza.html): unealta gratuita care estimeaza distante dintr-o fotografie cu obiect de referinta (A4), in aparatul utilizatorului.
 
-- [Jurnalul lucrarii](https://bb007.ro/jurnal-lucrare.html): foaie de pontaj a renovarii — zile, ore, lucrari si banii dati, cu poze datate; datele raman in aparatul utilizatorului.
+- [Jurnalul lucrarii](https://bb007.ro/jurnal-lucrare.html): dosarul renovarii pe proiecte — pontaj pe zile, banii dati, poze datate si documentele lucrarii; datele raman in aparatul utilizatorului.

@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Ține gratuit jurnalul renovării tale: pontaj pe zile (cine, câte ore, ce s-a făcut), banii dați pe tipuri de plată și poza fiecărei etape. Totaluri automate, totul în telefonul tău." />
+    <meta name="description" content="Dosarul gratuit al renovării tale, pe proiecte: pontaj pe zile (cine, câte ore, ce s-a făcut), banii dați pe tipuri de plată, poza fiecărei etape și documentele lucrării. Totul în telefonul tău." />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Jurnalul lucrării — pontaj pe zile, banii dați și poze datate</title>
+    <title>Jurnalul lucrării pe proiecte — pontaj, banii dați, poze și documente</title>
     <link rel="canonical" href="https://bb007.ro/jurnal-lucrare.html" />
     <meta name="robots" content="index, follow" />
     <meta name="geo.region" content="RO-IS" />
@@ -18,8 +18,8 @@
     <meta property="og:site_name" content="B&amp;B 007" />
     <meta property="og:locale" content="ro_RO" />
     <meta property="og:url" content="https://bb007.ro/jurnal-lucrare.html" />
-    <meta property="og:title" content="Jurnalul lucrării — pontaj pe zile, banii dați și poze datate" />
-    <meta property="og:description" content="Ține gratuit jurnalul renovării tale: pontaj pe zile (cine, câte ore, ce s-a făcut), banii dați pe tipuri de plată și poza fiecărei etape. Totaluri automate, totul în telefonul tău." />
+    <meta property="og:title" content="Jurnalul lucrării pe proiecte — pontaj, banii dați, poze și documente" />
+    <meta property="og:description" content="Dosarul gratuit al renovării tale, pe proiecte: pontaj pe zile (cine, câte ore, ce s-a făcut), banii dați pe tipuri de plată, poza fiecărei etape și documentele lucrării. Totul în telefonul tău." />
     <meta property="og:image" content="https://bb007.ro/img/copou-baie-cada.webp" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -438,7 +438,7 @@
    "name": "La ce mă ajută un jurnal al lucrării?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "La orice discuție ulterioară: cine a fost la lucru, câte ore, ce s-a făcut și câți bani s-au dat, zi de zi, cu poza etapei alături. La predare și la garanție, jurnalul e dovada ta — hârtia ține cu amândoi."
+    "text": "La orice discuție ulterioară: cine a fost la lucru, câte ore, ce s-a făcut și câți bani s-au dat, zi de zi, cu poza etapei și documentele alături, pe fiecare lucrare separat. La predare și la garanție, jurnalul e dovada ta — hârtia ține cu amândoi."
    }
   },
   {
@@ -446,7 +446,7 @@
    "name": "Pot trece și materialele cumpărate de mine?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Da. La fiecare zi poți adăuga o plată cu tipul ei: avans, plată pe etapă, materiale sau altul. Totalurile se fac singure, pe fiecare tip în parte."
+    "text": "Da. La fiecare zi poți adăuga o plată cu tipul ei: avans, plată pe etapă, materiale sau altul. Totalurile se fac singure, pe proiect și pe fiecare tip în parte."
    }
   }
  ]
@@ -476,8 +476,8 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <hr class="rule" />
-          <h1>Jurnalul lucrării — <em>pontaj pe zile și banii dați</em></h1>
-          <p class="lede">Foaia de pontaj a renovării tale: în fiecare zi notezi cine a lucrat, câte ore, ce s-a făcut și câți bani s-au dat — avans, etapă sau materiale — cu poza etapei alături. Totalurile se fac singure. La predare și la garanție, jurnalul e dovada ta, zi cu zi.</p>
+          <h1>Jurnalul lucrării — <em>pontaj și bani, pe fiecare proiect</em></h1>
+          <p class="lede">Fiecare lucrare are dosarul ei, ca pe șantierele mari: pontaj pe zile (cine, câte ore, ce s-a făcut), banii dați pe tipuri de plată, poza fiecărei etape și documentele lucrării — contract, deviz, facturi. Totalurile se fac singure, pe proiect. La predare și la garanție, dosarul e dovada ta.</p>
         </div>
       </div>
     </section>
@@ -487,7 +487,13 @@
           <p style="margin:0"><strong>RĂSPUNS SCURT:</strong> jurnalul se păstrează numai în telefonul tău — nu se trimite nicăieri. Tipărește-l la etapele importante, ca să-l ai și pe hârtie.</p>
         </div>
         <div style="max-width:880px;margin:0 auto">
-          <h2>Adaugă o zi</h2>
+          <h2>Proiectele tale</h2>
+          <div id="proiecteBox"></div>
+          <p><label>Lucrare nouă (de exemplu: Baia de acasă)<br /><input id="pNume" type="text" style="width:100%;padding:10px;margin-top:4px" /></label></p>
+          <p><button type="button" class="btn btn-gold" onclick="proiectNou()">Adaugă proiectul</button>
+          <button type="button" class="btn btn-ghost" onclick="stergeProiect()">Șterge proiectul curent</button></p>
+          <h2 id="titluProiect">Proiect</h2>
+          <h3>Adaugă o zi</h3>
           <p><label>Data<br /><input id="jData" type="date" style="width:100%;padding:10px;margin-top:4px" /></label></p>
           <p><label>Cine a lucrat (meșter, echipă, firmă)<br /><input id="jCine" type="text" style="width:100%;padding:10px;margin-top:4px" /></label></p>
           <p><label>Ore lucrate<br /><input id="jOre" type="number" min="0" step="0.5" style="width:100%;padding:10px;margin-top:4px" /></label></p>
@@ -498,11 +504,16 @@
           <p><label>Poza etapei (opțional)<br /><input id="jPoza" type="file" accept="image/*" style="width:100%;padding:10px;margin-top:4px" /></label></p>
           <img id="jPozaPrev" alt="Previzualizarea pozei etapei" style="display:none;max-width:220px;border-radius:8px" />
           <p><button type="button" class="btn btn-gold" onclick="adauga()">Adaugă ziua în jurnal</button></p>
-          <h2>Jurnalul tău</h2>
           <p id="totaluri" style="font-weight:700"></p>
           <div id="zileBox"></div>
+          <h3>Documentele lucrării</h3>
+          <p><label>Tipul documentului<br /><select id="dTip" style="width:100%;padding:10px;margin-top:4px"><option>Contract</option><option>Deviz</option><option>Factură</option><option>Chitanță</option><option>Alt document</option></select></label></p>
+          <p><label>Poza documentului<br /><input id="dPoza" type="file" accept="image/*" style="width:100%;padding:10px;margin-top:4px" /></label></p>
+          <img id="dPozaPrev" alt="Previzualizarea documentului" style="display:none;max-width:220px;border-radius:8px" />
+          <p><button type="button" class="btn btn-gold" onclick="adaugaDoc()">Pune documentul în dosar</button></p>
+          <div id="docBox"></div>
           <p>
-            <button type="button" class="btn btn-gold" onclick="copiazaJ()">Copiază jurnalul</button>
+            <button type="button" class="btn btn-gold" onclick="copiazaJ()">Copiază jurnalul proiectului</button>
             <button type="button" class="btn btn-ghost" onclick="tiparesteJ()">Tipărește / salvează PDF</button>
           </p>
         </div>
@@ -510,21 +521,30 @@
         <h3>Unde se păstrează jurnalul meu?</h3>
         <p>Numai în telefonul sau calculatorul tău, în memoria browserului. Nu ajunge la noi și nu îl vede nimeni altcineva. Atenție: dacă ștergi datele browserului sau schimbi telefonul, jurnalul se pierde — de aceea are buton de tipărire: scoate-l pe hârtie la fiecare etapă mai importantă.</p>
         <h3>La ce mă ajută un jurnal al lucrării?</h3>
-        <p>La orice discuție ulterioară: cine a fost la lucru, câte ore, ce s-a făcut și câți bani s-au dat, zi de zi, cu poza etapei alături. La predare și la garanție, jurnalul e dovada ta — hârtia ține cu amândoi.</p>
+        <p>La orice discuție ulterioară: cine a fost la lucru, câte ore, ce s-a făcut și câți bani s-au dat, zi de zi, cu poza etapei și documentele alături, pe fiecare lucrare separat. La predare și la garanție, jurnalul e dovada ta — hârtia ține cu amândoi.</p>
         <h3>Pot trece și materialele cumpărate de mine?</h3>
-        <p>Da. La fiecare zi poți adăuga o plată cu tipul ei: avans, plată pe etapă, materiale sau altul. Totalurile se fac singure, pe fiecare tip în parte.</p>
+        <p>Da. La fiecare zi poți adăuga o plată cu tipul ei: avans, plată pe etapă, materiale sau altul. Totalurile se fac singure, pe proiect și pe fiecare tip în parte.</p>
         <p style="margin-top:22px"><em>Scrie în contract. Hârtia ține cu amândoi.</em></p>
       </div>
     </section>
 
 <script>
-var CHEIE = "bb007jurnal";
-var pozaCurenta = "";
-function incarca(){ try { return JSON.parse(localStorage.getItem(CHEIE)) || []; } catch(e){ return []; } }
-function salveaza(l){ try { localStorage.setItem(CHEIE, JSON.stringify(l)); } catch(e){ alert("Spatiul din telefon s-a umplut. Tipareste jurnalul, apoi sterge zilele vechi."); } }
+var CHEIE = "bb007proiecte", pozaCurenta = "", docCurent = "";
+function gol(){ return { proiecte: [{ nume: "Lucrarea mea", zile: [], doc: [] }], activ: 0 }; }
+function incarca(){
+  try {
+    var s = JSON.parse(localStorage.getItem(CHEIE));
+    if (s && s.proiecte && s.proiecte.length) return s;
+    var vechi = JSON.parse(localStorage.getItem("bb007jurnal") || "[]");
+    var g = gol(); g.proiecte[0].zile = vechi || [];
+    localStorage.setItem(CHEIE, JSON.stringify(g));
+    return g;
+  } catch(e){ return gol(); }
+}
+function salveaza(s){ try { localStorage.setItem(CHEIE, JSON.stringify(s)); } catch(e){ alert("Spatiul din telefon s-a umplut. Tipareste jurnalul, apoi sterge pozele vechi."); } }
+function P(){ var s = incarca(); return s.proiecte[s.activ]; }
 function fmt(n){ return n.toLocaleString("ro-RO", {maximumFractionDigits: 2}); }
-document.getElementById("jPoza").addEventListener("change", function(e){
-  var f = e.target.files[0]; if (!f) return;
+function comprima(fisier, cb){
   var r = new FileReader();
   r.onload = function(){
     var im = new Image();
@@ -533,16 +553,50 @@ document.getElementById("jPoza").addEventListener("change", function(e){
       var sc = Math.min(1, 720 / Math.max(im.width, im.height));
       c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      pozaCurenta = c.toDataURL("image/jpeg", 0.6);
-      document.getElementById("jPozaPrev").src = pozaCurenta;
-      document.getElementById("jPozaPrev").style.display = "block";
+      cb(c.toDataURL("image/jpeg", 0.6));
     };
     im.src = r.result;
   };
-  r.readAsDataURL(f);
+  r.readAsDataURL(fisier);
+}
+document.getElementById("jPoza").addEventListener("change", function(e){
+  if (e.target.files[0]) comprima(e.target.files[0], function(d){
+    pozaCurenta = d;
+    var pv = document.getElementById("jPozaPrev"); pv.src = d; pv.style.display = "block";
+  });
 });
+document.getElementById("dPoza").addEventListener("change", function(e){
+  if (e.target.files[0]) comprima(e.target.files[0], function(d){
+    docCurent = d;
+    var pv = document.getElementById("dPozaPrev"); pv.src = d; pv.style.display = "block";
+  });
+});
+function afiseazaProiecte(){
+  var s = incarca(), box = document.getElementById("proiecteBox"); box.innerHTML = "";
+  s.proiecte.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.nume + " (" + p.zile.length + " zile)";
+    b.style.cssText = "margin:4px 6px 4px 0;padding:10px 14px;border-radius:999px;border:1px solid #B6935B;cursor:pointer" + (i === s.activ ? ";background:#B6935B;color:#161615;font-weight:700" : ";background:transparent;color:inherit");
+    b.onclick = function(){ var x = incarca(); x.activ = i; salveaza(x); afiseazaTot(); };
+    box.appendChild(b);
+  });
+}
+function proiectNou(){
+  var n = document.getElementById("pNume").value.trim();
+  if (!n){ alert("Scrie numele lucrarii: de exemplu «Baia de acasa» sau «Bucataria parintilor»."); return; }
+  var s = incarca(); s.proiecte.push({ nume: n, zile: [], doc: [] }); s.activ = s.proiecte.length - 1; salveaza(s);
+  document.getElementById("pNume").value = ""; afiseazaTot();
+}
+function stergeProiect(){
+  var s = incarca();
+  if (!confirm("Stergi proiectul «" + s.proiecte[s.activ].nume + "» cu tot jurnalul lui? Nu se poate anula.")) return;
+  s.proiecte.splice(s.activ, 1);
+  if (!s.proiecte.length) s.proiecte = [{ nume: "Lucrarea mea", zile: [], doc: [] }];
+  s.activ = 0; salveaza(s); afiseazaTot();
+}
 function adauga(){
-  var l = incarca();
+  var s = incarca(), p = s.proiecte[s.activ];
   var z = {
     data: document.getElementById("jData").value || new Date().toISOString().slice(0, 10),
     cine: document.getElementById("jCine").value.trim(),
@@ -554,23 +608,32 @@ function adauga(){
     poza: pozaCurenta
   };
   if (!z.cine && !z.lucrare && !z.bani && !z.ore){ alert("Completeaza macar un camp: cine a lucrat, ce s-a facut, orele sau banii."); return; }
-  l.push(z); salveaza(l);
+  p.zile.push(z); salveaza(s);
   pozaCurenta = ""; document.getElementById("jPozaPrev").style.display = "none";
   ["jCine","jOre","jLucrare","jBani","jObs"].forEach(function(id){ document.getElementById(id).value = ""; });
   document.getElementById("jPoza").value = "";
-  afiseaza();
+  afiseazaTot();
 }
-function sterge(i){ var l = incarca(); l.splice(i, 1); salveaza(l); afiseaza(); }
-function afiseaza(){
-  var l = incarca(), box = document.getElementById("zileBox"); box.innerHTML = "";
+function stergeZi(i){ var s = incarca(); s.proiecte[s.activ].zile.splice(i, 1); salveaza(s); afiseazaTot(); }
+function adaugaDoc(){
+  if (!docCurent){ alert("Alege intai poza documentului."); return; }
+  var s = incarca();
+  s.proiecte[s.activ].doc.push({ tip: document.getElementById("dTip").value, poza: docCurent });
+  salveaza(s); docCurent = ""; document.getElementById("dPozaPrev").style.display = "none"; document.getElementById("dPoza").value = "";
+  afiseazaTot();
+}
+function stergeDoc(i){ var s = incarca(); s.proiecte[s.activ].doc.splice(i, 1); salveaza(s); afiseazaTot(); }
+function afiseazaTot(){
+  afiseazaProiecte();
+  var p = P(), box = document.getElementById("zileBox"); box.innerHTML = "";
+  document.getElementById("titluProiect").textContent = "Proiect: " + p.nume;
   var tOre = 0, tBani = 0, peTip = {};
-  l.forEach(function(z){ tOre += z.ore; tBani += z.bani; peTip[z.tip] = (peTip[z.tip] || 0) + z.bani; });
-  var rez = "Zile înregistrate: " + l.length + " · Ore lucrate: " + fmt(tOre) + " · Bani dați: " + fmt(tBani) + " lei";
+  p.zile.forEach(function(z){ tOre += z.ore; tBani += z.bani; peTip[z.tip] = (peTip[z.tip] || 0) + z.bani; });
+  var rez = "Zile înregistrate: " + p.zile.length + " · Ore lucrate: " + fmt(tOre) + " · Bani dați: " + fmt(tBani) + " lei";
   Object.keys(peTip).forEach(function(t){ if (peTip[t]) rez += " · " + t + ": " + fmt(peTip[t]) + " lei"; });
   document.getElementById("totaluri").textContent = rez;
-  l.map(function(z, i){ return [z, i]; }).sort(function(a, b){ return a[0].data < b[0].data ? 1 : -1; }).forEach(function(p){
-    var z = p[0], i = p[1];
-    var d = document.createElement("div");
+  p.zile.map(function(z, i){ return [z, i]; }).sort(function(a, b){ return a[0].data < b[0].data ? 1 : -1; }).forEach(function(pr){
+    var z = pr[0], i = pr[1], d = document.createElement("div");
     d.style.cssText = "border:1px solid #444;border-radius:10px;padding:12px 14px;margin:10px 0";
     var h = "<strong>" + z.data + "</strong>";
     if (z.cine) h += " · " + z.cine;
@@ -579,13 +642,21 @@ function afiseaza(){
     if (z.bani) h += "<br><strong>" + fmt(z.bani) + " lei</strong> (" + z.tip + ")";
     if (z.obs) h += "<br><em>" + z.obs + "</em>";
     if (z.poza) h += "<br><img src='" + z.poza + "' alt='Poza etapei' style='max-width:220px;border-radius:8px;margin-top:6px'>";
-    h += "<br><button type='button' onclick='sterge(" + i + ")' style='margin-top:8px;padding:6px 12px'>Șterge ziua</button>";
+    h += "<br><button type='button' onclick='stergeZi(" + i + ")' style='margin-top:8px;padding:6px 12px'>Șterge ziua</button>";
     d.innerHTML = h; box.appendChild(d);
+  });
+  var db = document.getElementById("docBox"); db.innerHTML = "";
+  p.doc.forEach(function(dc, i){
+    var d = document.createElement("div");
+    d.style.cssText = "display:inline-block;vertical-align:top;margin:6px;text-align:center";
+    d.innerHTML = "<img src='" + dc.poza + "' alt='Document: " + dc.tip + "' style='width:130px;border-radius:8px'><br><strong>" + dc.tip + "</strong><br><button type='button' onclick='stergeDoc(" + i + ")' style='padding:4px 10px'>Șterge</button>";
+    db.appendChild(d);
   });
 }
 function textJurnal(){
-  var l = incarca().slice().sort(function(a, b){ return a.data < b.data ? -1 : 1; }), s = [];
-  s.push("JURNALUL LUCRARII — exportat de pe bb007.ro, " + new Date().toLocaleDateString("ro-RO"));
+  var p = P(), l = p.zile.slice().sort(function(a, b){ return a.data < b.data ? -1 : 1; }), s = [];
+  s.push("JURNALUL LUCRARII — " + p.nume);
+  s.push("Exportat de pe bb007.ro, " + new Date().toLocaleDateString("ro-RO"));
   l.forEach(function(z){
     var r = z.data + " | " + (z.cine || "-") + " | " + fmt(z.ore) + " ore | " + (z.lucrare || "-");
     if (z.bani) r += " | " + fmt(z.bani) + " lei (" + z.tip + ")";
@@ -593,12 +664,12 @@ function textJurnal(){
     s.push(r);
   });
   s.push(document.getElementById("totaluri").textContent);
+  s.push("Documente in dosar: " + p.doc.map(function(d){ return d.tip; }).join(", "));
   s.push("Scrie in contract. Hartia tine cu amandoi. — B&B 007, bb007.ro");
   return s.join("\n");
 }
 function copiazaJ(){
-  var t = textJurnal();
-  if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ alert("Jurnalul a fost copiat."); });
+  if (navigator.clipboard) navigator.clipboard.writeText(textJurnal()).then(function(){ alert("Jurnalul proiectului a fost copiat."); });
 }
 function tiparesteJ(){
   var w = window.open("", "_blank");
@@ -608,7 +679,7 @@ function tiparesteJ(){
 }
 document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("jData").value = new Date().toISOString().slice(0, 10);
-  afiseaza();
+  afiseazaTot();
 });
 </script>
 <section class="bb-cta"><div class="bb-cta-in"><h2>Ai o întrebare despre renovarea ta?</h2><p>Acest site este unul de informare: prețurile de aici sunt orientative, ca să îți poți planifica renovarea. Nu preluăm deloc lucrări. Florin răspunde însă la orice speță de renovare: dacă a întâlnit-o, povestește cum a fost; dacă nu, spune cum ar proceda el. Pentru un sfat, scrie-ne pe e-mail.</p><div class="bb-btns"><a class="bb-gold" href="mailto:contact@bb007.ro">Scrie-ne pe e-mail</a><a class="bb-ghost" href="index.html#intrebare">Pune o întrebare</a></div></div></section>
