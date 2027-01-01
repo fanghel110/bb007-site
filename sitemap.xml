@@ -224,4 +224,6 @@
   <url><loc>https://bb007.ro/aplicatie.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bb007.ro/intrebari-raspunsuri.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bb007.ro/generator-deviz.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bb007.ro/masuratoare-poza.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bb007.ro/jurnal-lucrare.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
