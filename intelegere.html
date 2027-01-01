@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Unealtă gratuită pentru client și meșter: semnalizați dacă înțelegerea se respectă — lucrările extra notate când apar, cu suma și confirmarea ambelor părți, și lucrările la care s-a renunțat. Situația se trimite celeilalte părți." />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Se respectă înțelegerea? — lucrări extra și renunțări, notate și confirmate de amândoi</title>
+    <link rel="canonical" href="https://bb007.ro/intelegere.html" />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="RO-IS" />
+    <meta name="geo.placename" content="Iași" />
+    <meta name="theme-color" content="#161615" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="B&amp;B 007" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:url" content="https://bb007.ro/intelegere.html" />
+    <meta property="og:title" content="Se respectă înțelegerea? — lucrări extra și renunțări, notate și confirmate de amândoi" />
+    <meta property="og:description" content="Unealtă gratuită pentru client și meșter: semnalizați dacă înțelegerea se respectă — lucrările extra notate când apar, cu suma și confirmarea ambelor părți, și lucrările la care s-a renunțat. Situația se trimite celeilalte părți." />
+    <meta property="og:image" content="https://bb007.ro/img/copou-baie-cada.webp" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Costuri de renovare 2027 — prețuri orientative | B&B 007" />
+    <meta name="twitter:description" content="Prețuri orientative pentru renovarea băii, a bucătăriei și a mansardei, explicate pe etape." />
+    <meta name="twitter:image" content="https://bb007.ro/img/copou-baie-cada.webp" />
+    <link href="fonts/fonts.css" rel="stylesheet" />
+<style>
+      :root{
+        --ink:#161615;
+        --ink-2:#1e1e1b;
+        --ink-3:#26261f;
+        --gold:#b6935b;
+        --gold-soft:#c9a86f;
+        --stone:#d8c9ae;
+        --paper:#efe9db;
+        --paper-2:#e6ddc9;
+        --text:#ece7db;
+        --muted:#b6ae9c;
+        --line:rgba(216,201,174,.18);
+        --line-dark:rgba(22,22,21,.14);
+        --radius:14px;
+        --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--ink);
+        color:var(--text);
+        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:16px;
+        line-height:1.6;
+        padding-bottom:var(--bottom-pad);
+      }
+      h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+      p{margin:0}
+      a{color:inherit}
+      img{display:block;max-width:100%}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+      .gold{color:var(--gold-soft)}
+      .rule{width:56px;height:2px;background:var(--gold);border:0;margin:0 0 18px}
+
+      
+      .langbar{display:flex;gap:6px;align-items:center;margin-left:10px}
+      .langbar button{
+        min-height:44px;min-width:44px;padding:8px 10px;border-radius:999px;cursor:pointer;
+        background:transparent;border:1px solid var(--line);color:var(--stone);
+        font-weight:800;font-size:.82rem;letter-spacing:.05em;
+      }
+      .langbar button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#171512}
+      @media(max-width:480px){ .langbar{margin-left:2px} .langbar button{min-width:40px;padding:8px 7px;font-size:.78rem} }
+
+      /* ---------- Header ---------- */
+      header{
+        position:sticky;top:0;z-index:40;
+        background:rgba(22,22,21,.92);
+        backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .bar{display:flex;align-items:center;gap:14px;padding:10px 0}
+      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+      .brand img{width:46px;height:46px;border-radius:8px;object-fit:cover}
+      .brand .bname{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;letter-spacing:.02em;line-height:1}
+      .brand .bsub{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-top:3px}
+      nav.main{margin-left:auto;display:none;gap:26px}
+      nav.main a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--text);padding:10px 2px}
+      nav.main a:hover{color:var(--gold-soft)}
+      .callbtn{
+        margin-left:auto;display:inline-flex;align-items:center;gap:9px;
+        background:var(--gold);color:#171512;text-decoration:none;font-weight:800;
+        padding:11px 18px;border-radius:999px;font-size:.95rem;min-height:44px;white-space:nowrap;
+      }
+      .callbtn:hover{background:var(--gold-soft)}
+      .callbtn svg{width:17px;height:17px;flex:none}
+      @media(min-width:900px){ nav.main{display:flex} .callbtn{margin-left:8px} }
+      @media(max-width:480px){
+        .brand .bsub{letter-spacing:.18em;font-size:.62rem;white-space:nowrap}
+        .brand .bname{font-size:1.3rem}
+        .callbtn{padding:11px 14px;font-size:.9rem}
+      }
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;overflow:hidden}
+      .hero-grid{display:grid;gap:0}
+      .hero-copy{padding:52px 0 40px}
+      .hero h1{font-size:clamp(2.5rem,7vw,4.3rem);letter-spacing:.005em}
+      .hero h1 em{font-style:italic;color:var(--gold-soft)}
+      .hero .lede{margin-top:20px;font-size:1.08rem;color:var(--muted);max-width:34rem}
+      .hero .lede strong{color:var(--text)}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:9px;
+        min-height:50px;padding:13px 24px;border-radius:999px;text-decoration:none;
+        font-weight:800;font-size:1rem;border:1px solid transparent;cursor:pointer;
+      }
+      .btn-gold{background:var(--gold);color:#171512}
+      .btn-gold:hover{background:var(--gold-soft)}
+      .btn-ghost{border-color:var(--stone);color:var(--stone);background:transparent}
+      .btn-ghost:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+      .hero-photo{position:relative}
+      .hero-photo img{width:100%;height:100%;object-fit:cover;min-height:300px}
+      .hero-photo figcaption{
+        position:absolute;left:14px;bottom:14px;background:rgba(22,22,21,.82);color:var(--stone);
+        font-size:.78rem;letter-spacing:.06em;padding:7px 12px;border-radius:8px;backdrop-filter:blur(4px);
+      }
+      .facts{
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        display:grid;grid-template-columns:1fr 1fr;
+      }
+      .fact{padding:20px 18px;border-right:1px solid var(--line)}
+      .fact:nth-child(2n){border-right:0}
+      .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .fact b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-weight:700;color:var(--gold-soft);line-height:1.1}
+      .fact span{font-size:.86rem;color:var(--muted)}
+      @media(min-width:900px){
+        .hero-grid{grid-template-columns:1.02fr .98fr;align-items:stretch}
+        .hero-copy{padding:84px 48px 72px 0;display:flex;flex-direction:column;justify-content:center}
+        .facts{grid-template-columns:repeat(4,1fr)}
+        .fact{border-bottom:0!important}
+        .fact:nth-child(2n){border-right:1px solid var(--line)}
+        .fact:last-child{border-right:0}
+      }
+
+      /* ---------- Sections ---------- */
+      section{padding:72px 0}
+      .sec-head{max-width:44rem;margin-bottom:38px}
+      .sec-head h2{font-size:clamp(2rem,5vw,3rem)}
+      .sec-head p{margin-top:14px;color:var(--muted);font-size:1.03rem}
+      .sec-head .rule{margin-bottom:16px}
+
+      /* Services */
+      .svc{border-top:1px solid var(--line)}
+      .svc-row{
+        display:grid;gap:8px;padding:30px 4px;border-bottom:1px solid var(--line);
+      }
+      .svc-num{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);font-weight:700}
+      .svc-row h3{font-size:1.7rem}
+      .svc-row p{color:var(--muted);max-width:44rem}
+      .svc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+      .chip{
+        font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--stone);
+        border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+      }
+      .chip.solid{background:var(--gold);border-color:var(--gold);color:#171512}
+      @media(min-width:820px){
+        .svc-row{grid-template-columns:64px 1fr auto;gap:24px;align-items:start}
+        .svc-meta{flex-direction:column;align-items:flex-end;margin-top:4px}
+      }
+
+      /* Before / after */
+      .ba-sec{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .ba{
+        position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;
+        background:#000;touch-action:none;user-select:none;-webkit-user-select:none;
+      }
+      @media(min-width:820px){ .ba{aspect-ratio:16/10} }
+      .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+      .ba .after-wrap{position:absolute;inset:0;overflow:hidden}
+      .ba .after-wrap img{width:100vw}
+      .ba .divider{
+        position:absolute;top:0;bottom:0;width:2px;background:var(--gold);z-index:3;
+        box-shadow:0 0 0 1px rgba(0,0,0,.35);
+      }
+      .ba .knob{
+        position:absolute;top:50%;z-index:4;transform:translate(-50%,-50%);
+        width:52px;height:52px;border-radius:50%;background:var(--gold);color:#171512;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none;
+      }
+      .ba .knob svg{width:26px;height:26px}
+      .ba .tag{
+        position:absolute;top:14px;z-index:3;background:rgba(22,22,21,.85);color:var(--stone);
+        font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        padding:7px 12px;border-radius:8px;pointer-events:none;white-space:nowrap;
+      }
+      .ba .tag.before{left:14px}
+      .ba .tag.after{right:14px;color:#171512;background:var(--gold)}
+      .ba input[type="range"]{
+        position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0;
+      }
+      .ba:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+      .ba-note{margin-top:16px;color:var(--muted);font-size:.92rem;max-width:46rem}
+      .ba-note strong{color:var(--stone)}
+
+      /* Steps */
+      .steps{display:grid;gap:0;border-top:1px solid var(--line)}
+      .step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:24px 4px;border-bottom:1px solid var(--line)}
+      .step .n{
+        width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-soft);
+        display:flex;align-items:center;justify-content:center;
+        font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:700;
+      }
+      .step h3{font-size:1.35rem;margin-bottom:4px}
+      .step p{color:var(--muted);max-width:42rem}
+      @media(min-width:900px){
+        .steps{grid-template-columns:repeat(5,1fr);border-top:0;gap:22px}
+        .step{grid-template-columns:1fr;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;background:var(--ink-2)}
+      }
+
+      /* Real work gallery — light stone section */
+      .real{background:var(--paper);color:var(--ink)}
+      .real .sec-head p{color:#5c564a}
+      .real .rule{background:var(--gold)}
+      .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .gal figure{margin:0;border-radius:var(--radius);overflow:hidden;position:relative;background:var(--paper-2);cursor:zoom-in}
+      .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .45s ease}
+      .gal figure:hover img{transform:scale(1.04)}
+      .gal figcaption{
+        position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;font-size:.92rem;
+        background:linear-gradient(transparent,rgba(10,10,9,.78));
+      }
+      .gal figcaption small{display:block;font-weight:500;font-size:.8rem;color:#e8e2d2}
+      @media(min-width:820px){ .gal{grid-template-columns:repeat(3,1fr)} }
+      .real-note{margin-top:18px;color:#5c564a;font-size:.93rem;max-width:46rem}
+
+      /* Why */
+      .why-grid{display:grid;gap:26px 40px}
+      .why-item{border-top:2px solid var(--gold);padding-top:16px}
+      .why-item h3{font-size:1.4rem;margin-bottom:6px}
+      .why-item p{color:var(--muted);font-size:.97rem}
+      @media(min-width:820px){ .why-grid{grid-template-columns:1fr 1fr 1fr} }
+
+      /* Price & guarantee */
+      .price-sec{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .price-grid{display:grid;gap:34px}
+      .price-big{font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,6vw,3.4rem);color:var(--gold-soft);line-height:1.05}
+      .price-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+      .price-list li{
+        display:flex;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line);align-items:flex-start;
+      }
+      .price-list li:first-child{padding-top:2px}
+      .price-list svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--gold)}
+      .price-list b{color:var(--text)}
+      .price-list span{color:var(--muted)}
+      @media(min-width:900px){ .price-grid{grid-template-columns:.9fr 1.1fr;gap:56px} }
+
+      /* Zone */
+      .zones{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+      .zones .chip{font-size:.9rem;padding:9px 16px}
+      .diaspora{
+        margin-top:28px;border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;background:var(--ink-2);max-width:52rem;
+      }
+      .diaspora h3{font-size:1.4rem;margin-bottom:6px}
+      .diaspora p{color:var(--muted)}
+
+      /* FAQ */
+      .faq{border-top:1px solid var(--line);max-width:52rem}
+      .faq details{border-bottom:1px solid var(--line)}
+      .faq summary{
+        cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+        padding:20px 4px;font-weight:700;font-size:1.05rem;min-height:56px;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary .plus{color:var(--gold);font-size:1.5rem;font-weight:400;flex:none;transition:transform .25s}
+      .faq details[open ] summary .plus{transform:rotate(45deg)}
+      .faq .ans{padding:0 4px 22px;color:var(--muted);max-width:44rem}
+
+      /* Contact */
+      .contact-sec{background:var(--ink-2);border-top:1px solid var(--line)}
+      .contact-grid{display:grid;gap:36px}
+      .phone-big{
+        font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,7vw,3.2rem);font-weight:700;
+        color:var(--gold-soft);text-decoration:none;display:inline-block;line-height:1.1;margin:8px 0 4px;
+      }
+      .contact-lines{color:var(--muted);display:grid;gap:6px;margin-top:14px}
+      .contact-lines a{color:var(--stone)}
+      .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+      .socials a{
+        display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--line);
+        border-radius:999px;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--stone);
+      }
+      .socials a:hover{border-color:var(--gold);color:var(--gold-soft)}
+      form.eval{
+        background:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+      }
+      form.eval h3{font-size:1.55rem;margin-bottom:6px}
+      form.eval>p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+      .field{margin-bottom:14px}
+      .field label{display:block;font-size:.85rem;font-weight:700;letter-spacing:.03em;margin-bottom:6px;color:var(--stone)}
+      .field input,.field select,.field textarea{
+        width:100%;background:var(--ink-3);border:1px solid var(--line);border-radius:10px;
+        color:var(--text);padding:12px 14px;min-height:48px;
+      }
+      .field textarea{min-height:96px;resize:vertical}
+      .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+      form.eval .btn{width:100%}
+      .form-note{margin-top:12px;font-size:.84rem;color:var(--muted);text-align:center}
+      @media(min-width:900px){ .contact-grid{grid-template-columns:1fr 1fr;gap:56px} }
+
+      footer{padding:34px 0 110px;color:var(--muted);font-size:.9rem}
+      footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+      @media(min-width:900px){ footer{padding-bottom:40px} }
+
+      /* Sticky mobile call bar */
+      .callbar{
+        position:fixed;left:0;right:0;bottom:0;z-index:50;
+        background:rgba(22,22,21,.96);border-top:1px solid var(--line);
+        padding:10px 14px calc(10px + var(--bottom-pad));
+        display:flex;gap:10px;backdrop-filter:blur(8px);
+      }
+      .callbar a{
+        flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+        border-radius:999px;text-decoration:none;font-weight:800;font-size:.98rem;
+      }
+      .callbar .primary{background:var(--gold);color:#171512}
+      .callbar .secondary{border:1px solid var(--stone);color:var(--stone)}
+      @media(min-width:900px){ .callbar{display:none} }
+
+      /* Lightbox */
+      .lb{
+        position:fixed;inset:0;z-index:80;background:rgba(8,8,7,.94);display:none;
+        align-items:center;justify-content:center;padding:18px;
+      }
+      .lb.open{display:flex}
+      .lb figure{margin:0;max-width:1000px;width:100%}
+      .lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:10px}
+      .lb figcaption{color:var(--stone);text-align:center;margin-top:14px;font-weight:600}
+      .lb button{
+        position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;
+        background:var(--ink-3);color:var(--text);border:1px solid var(--line);font-size:1.3rem;cursor:pointer;
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .gal img{transition:none}
+      }
+    
+
+.sms-float{position:fixed;right:16px;bottom:calc(84px + var(--bottom-pad, 0px));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);text-decoration:none}
+.sms-float:active{transform:scale(.94)}
+@media(min-width:900px){.sms-float{bottom:24px}}
+
+/* --- Header mobil: două rânduri, fără suprapuneri (reparație 28 dec) --- */
+@media(max-width:760px){
+  .bar{flex-wrap:wrap;row-gap:8px;column-gap:10px}
+  .brand{order:1;flex:1 1 auto;min-width:0}
+  .brand .bsub{white-space:normal;letter-spacing:.14em}
+  .callbtn{order:2;margin-left:auto}
+  .langbar{order:3;width:100%;margin-left:0;justify-content:flex-end}
+  .langbar button{min-width:52px}
+}
+</style>
+    <style>
+      /* --- Pagini de serviciu (adăugat 28 dec) --- */
+      .backlink{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--stone);white-space:nowrap}
+      .backlink:hover{color:var(--gold-soft)}
+      @media(min-width:761px){ .backlink{margin-left:auto} .bar .callbtn{margin-left:8px} }
+      @media(max-width:760px){ .backlink{order:3;width:100%;text-align:right} }
+      .prose{max-width:46rem;color:var(--muted);display:grid;gap:14px;font-size:1.02rem}
+      .prose strong{color:var(--text)}
+      .incl{list-style:none;margin:26px 0 0;padding:0;max-width:46rem}
+      .incl li{display:flex;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+      .incl li:first-child{border-top:1px solid var(--line)}
+      .incl svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--gold)}
+      .incl b{color:var(--text)}
+      .incl span{color:var(--muted)}
+      .pics{display:grid;grid-template-columns:1fr;gap:14px;margin-top:34px}
+      .pics figure{margin:0;border-radius:var(--radius);overflow:hidden;position:relative;background:var(--ink-2)}
+      .pics img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+      .pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;font-size:.92rem;background:linear-gradient(transparent,rgba(10,10,9,.78))}
+      @media(min-width:820px){ .pics{grid-template-columns:repeat(3,1fr)} .pics.two{grid-template-columns:1fr 1fr} }
+      .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+      footer .zones{margin:14px 0 4px}
+      footer .socials{margin-top:14px}
+
+      /* --- Niveluri de preț (adăugat 28 dec) --- */
+      .tiers{display:grid;gap:18px;margin-top:30px}
+      .tier{border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;background:var(--ink-3);display:flex;flex-direction:column}
+      .tier.featured{border-color:var(--gold);background:var(--ink)}
+      .tier h3{font-size:1.55rem}
+      .tier .t-price{font-family:"Cormorant Garamond",serif;font-size:1.85rem;font-weight:700;color:var(--gold-soft);margin-top:10px;line-height:1.1}
+      .tier .t-dur{color:var(--muted);font-size:.88rem;margin-top:4px}
+      .tier ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+      .tier ul li{display:flex;gap:10px;font-size:.95rem;color:var(--muted);align-items:flex-start;line-height:1.5}
+      .tier ul li svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--gold)}
+      @media(min-width:900px){ .tiers{grid-template-columns:repeat(3,1fr)} }
+      .tiers-note{margin-top:18px;color:var(--muted);font-size:.93rem;max-width:48rem}
+    </style>
+    <style>
+      /* --- Convertor € -> lei + pagini de cost (adaugat 29 dec) --- */
+      .eur-lei{display:block;font-family:"Manrope",sans-serif;font-size:.55em;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+      .price-big .eur-lei{font-size:.30em}
+      td .eur-lei{font-size:.85em}
+      .eur-note{margin-top:14px;color:var(--muted);font-size:.88rem;max-width:48rem}
+      .calc-lei{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:700;color:var(--stone);margin-top:4px}
+      .cost-table-wrap{overflow-x:auto;margin-top:26px}
+      .cost-table{width:100%;border-collapse:collapse;font-size:.98rem;min-width:560px}
+      .cost-table th,.cost-table td{border:1px solid var(--line);padding:13px 14px;text-align:left;vertical-align:top}
+      .cost-table th{font-family:"Cormorant Garamond",serif;font-size:1.18rem;color:var(--gold-soft);background:var(--ink-2)}
+      .cost-table td{color:var(--muted)}
+      .cost-table td b{color:var(--text)}
+      .t-excl{margin-top:14px;font-size:.9rem;color:var(--muted)}
+      .t-excl b{color:var(--stone)}
+    </style>
+  
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "De ce trebuie notate lucrările extra când apar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pentru că exact acolo se strică înțelegerile: cereri mici, acceptate pe loc și nescrie nicăieri, se adună și explodează la plată. Notate în ziua în care apar — cu suma și cu acordul amândurora — nu mai au cum să devină ceartă."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum „semnalizăm\" unul altuia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fiecare parte își ține situația în telefonul ei; la fiecare modificare, raportul se copiază și se trimite celeilalte părți (mesaj, e-mail). Un extra fără bifa „confirmat de amândoi\" rămâne marcat ca neconfirmat — semnalul că trebuie discutat acum, nu la plată."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Înlocuiește contractul?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu. Îl completează: contractul spune ce s-a înțeles la început, iar această situație arată cum a evoluat înțelegerea pe parcurs — extra și renunțări, cu date și sume."
+   }
+  }
+ ]
+}
+</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#161615">
+<link rel="alternate" type="application/rss+xml" title="B&B 007 — Blog" href="/feed.xml">
+</head>
+  <body id="sus">
+
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html" aria-label="B&amp;B 007 — pagina principală">
+          <img src="img/logo.webp" alt="Logo B&amp;B 007 — Băi &amp; Bucătării" width="46" height="46" />
+          <span>
+            <span class="bname">B&amp;B 007</span>
+            <span class="bsub" style="display:block">Băi &amp; Bucătării · Iași</span>
+          </span>
+        </a>
+        <a class="backlink" href="blog.html">← Blog</a>
+        <a class="callbtn" href="mailto:contact@bb007.ro">contact@bb007.ro</a>
+      </div>
+    </header>
+    <section class="hero" style="padding:0">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <hr class="rule" />
+          <h1>Înțelegerea se respectă? — <em>semnalizați extra și renunțările, pe loc</em></h1>
+          <p class="lede">Pentru client și pentru meșter, în egală măsură: notați fiecare lucrare extra în ziua în care apare — cu suma ei și cu acordul amândurora — și fiecare lucrare la care s-a renunțat. La plată, situația e clară pentru ambele părți; nu mai există „nu mi-ai spus" și „nu s-a înțeles așa".</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="bb-scurt" style="max-width:880px;margin:0 auto 8px;padding:16px 20px;border:1px solid #B6935B;border-radius:12px">
+          <p style="margin:0"><strong>RĂSPUNS SCURT:</strong> un extra neconfirmat de amândoi rămâne marcat cu avertisment. Regula simplă: ce nu e scris și confirmat în ziua apariției se discută înainte de execuție, nu după.</p>
+        </div>
+        <div style="max-width:880px;margin:0 auto">
+          <p><label>Numele lucrării<br /><input id="nLucrare" type="text" placeholder="de exemplu: Renovare baie, str. X" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+          <h2>Adaugă o poziție</h2>
+          <p><label>Lucrarea sau operația<br /><input id="nText" type="text" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+          <p><label>Felul poziției<br /><select id="nFel" style="width:100%;padding:12px;margin-top:4px;font-size:17px"><option>Din intelegere</option><option>Extra</option><option>Renuntat</option></select></label></p>
+          <p><label>Suma (lei)<br /><input id="nSuma" type="number" min="0" step="1" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+          <p><label>Data<br /><input id="nData" type="date" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+          <p><button type="button" class="btn btn-gold" onclick="adauga()">Adaugă poziția</button></p>
+          <h2>Situația înțelegerii</h2>
+          <p id="sumar"></p>
+          <div id="pozBox"></div>
+          <p>
+            <button type="button" class="btn btn-gold" onclick="copiazaR()">Copiază situația și trimite-o celeilalte părți</button>
+            <button type="button" class="btn btn-ghost" onclick="tiparesteR()">Tipărește situația</button>
+          </p>
+        </div>
+        <h2>Întrebări frecvente</h2>
+        <h3>De ce trebuie notate lucrările extra când apar?</h3>
+        <p>Pentru că exact acolo se strică înțelegerile: cereri mici, acceptate pe loc și nescrie nicăieri, se adună și explodează la plată. Notate în ziua în care apar — cu suma și cu acordul amândurora — nu mai au cum să devină ceartă.</p>
+        <h3>Cum „semnalizăm" unul altuia?</h3>
+        <p>Fiecare parte își ține situația în telefonul ei; la fiecare modificare, raportul se copiază și se trimite celeilalte părți (mesaj, e-mail). Un extra fără bifa „confirmat de amândoi" rămâne marcat ca neconfirmat — semnalul că trebuie discutat acum, nu la plată.</p>
+        <h3>Înlocuiește contractul?</h3>
+        <p>Nu. Îl completează: contractul spune ce s-a înțeles la început, iar această situație arată cum a evoluat înțelegerea pe parcurs — extra și renunțări, cu date și sume.</p>
+        <p style="margin-top:22px"><em>Scrie în contract. Hârtia ține cu amândoi.</em></p>
+      </div>
+    </section>
+
+<script>
+var CHEIE = "bb007intelegere";
+function incarca(){ try { return JSON.parse(localStorage.getItem(CHEIE)) || { lucrare: "", pozitii: [] }; } catch(e){ return { lucrare: "", pozitii: [] }; } }
+function salveaza(s){ try { localStorage.setItem(CHEIE, JSON.stringify(s)); } catch(e){ alert("Spatiul din telefon s-a umplut."); } }
+function fmt(n){ return n.toLocaleString("ro-RO", {maximumFractionDigits: 0}); }
+function adauga(){
+  var s = incarca();
+  var text = document.getElementById("nText").value.trim();
+  if (!text){ alert("Scrie lucrarea sau operatia."); return; }
+  s.lucrare = document.getElementById("nLucrare").value.trim();
+  s.pozitii.push({
+    text: text,
+    fel: document.getElementById("nFel").value,
+    suma: parseFloat(document.getElementById("nSuma").value) || 0,
+    data: document.getElementById("nData").value || new Date().toISOString().slice(0, 10),
+    confirmat: false
+  });
+  salveaza(s);
+  document.getElementById("nText").value = ""; document.getElementById("nSuma").value = "";
+  afiseaza();
+}
+function seteazaConf(i, v){ var s = incarca(); s.pozitii[i].confirmat = v; salveaza(s); afiseaza(); }
+function sterge(i){ var s = incarca(); s.pozitii.splice(i, 1); salveaza(s); afiseaza(); }
+function afiseaza(){
+  var s = incarca();
+  document.getElementById("nLucrare").value = s.lucrare || "";
+  var box = document.getElementById("pozBox"); box.innerHTML = "";
+  var tInit = 0, tExtra = 0, tRen = 0, neconf = 0;
+  s.pozitii.forEach(function(p, i){
+    if (p.fel === "Din intelegere") tInit += p.suma;
+    if (p.fel === "Extra") { tExtra += p.suma; if (!p.confirmat) neconf++; }
+    if (p.fel === "Renuntat") tRen += p.suma;
+    var culoare = p.fel === "Extra" ? "#e0a458" : (p.fel === "Renuntat" ? "#999" : "#7bc47f");
+    var d = document.createElement("div");
+    d.style.cssText = "border:1px solid #444;border-left:6px solid " + culoare + ";border-radius:10px;padding:12px 14px;margin:10px 0";
+    var h = "<strong>" + p.text.replace(/</g, "&lt;") + "</strong><br>" + p.fel + " · " + p.data;
+    if (p.suma) h += " · " + fmt(p.suma) + " lei";
+    if (p.fel === "Extra"){
+      h += "<br><label style='display:flex;gap:8px;align-items:center;margin-top:6px'><input type='checkbox' " + (p.confirmat ? "checked" : "") + " onchange='seteazaConf(" + i + ", this.checked)' style='width:22px;height:22px'> Confirmat de amândoi</label>";
+      if (!p.confirmat) h += "<br><span style='color:#e0a458;font-weight:700'>Extra neconfirmat — discutați-l acum, nu la plată.</span>";
+    }
+    h += "<br><button type='button' onclick='sterge(" + i + ")' style='margin-top:8px;padding:6px 12px'>Șterge</button>";
+    d.innerHTML = h; box.appendChild(d);
+  });
+  document.getElementById("sumar").innerHTML =
+    "Înțelegerea inițială: <strong>" + fmt(tInit) + " lei</strong> · Extra: <strong>" + fmt(tExtra) + " lei</strong> · Renunțate: <strong>" + fmt(tRen) + " lei</strong><br>" +
+    "Total de plată după situația de azi: <strong>" + fmt(tInit + tExtra - tRen) + " lei</strong>" +
+    (neconf ? "<br><span style='color:#e0a458;font-weight:700'>" + neconf + " lucrare extra neconfirmată de amândoi.</span>" : "<br>Toate lucrările extra sunt confirmate de amândoi.");
+}
+function raport(){
+  var s = incarca(), linii = [];
+  linii.push("SITUATIA INTELEGERII — " + (s.lucrare || "lucrare"));
+  linii.push("La data: " + new Date().toLocaleDateString("ro-RO") + " · de pe bb007.ro");
+  s.pozitii.forEach(function(p){
+    linii.push("[" + p.fel.toUpperCase() + "] " + p.text + (p.suma ? " — " + fmt(p.suma) + " lei" : "") + " (" + p.data + ")" + (p.fel === "Extra" ? (p.confirmat ? " — confirmat de amandoi" : " — NECONFIRMAT") : ""));
+  });
+  linii.push(document.getElementById("sumar").textContent);
+  linii.push("Scrie in contract. Hartia tine cu amandoi. — B&B 007");
+  return linii.join("\n");
+}
+function copiazaR(){ if (navigator.clipboard) navigator.clipboard.writeText(raport()).then(function(){ alert("Situatia a fost copiata. Trimite-o celeilalte parti."); }); }
+function tiparesteR(){
+  var w = window.open("", "_blank");
+  w.document.write("<html><head><title>Situatia intelegerii</title></head><body style='font-family:Arial,sans-serif;max-width:700px;margin:20px auto'><pre style='white-space:pre-wrap;font-size:14px;line-height:1.5'>" + raport().replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</pre><script>window.onload=function(){window.print()}<\/script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body></html>");
+  w.document.close();
+}
+document.addEventListener("DOMContentLoaded", function(){
+  document.getElementById("nData").value = new Date().toISOString().slice(0, 10);
+  afiseaza();
+});
+</script>
+<section class="bb-cta"><div class="bb-cta-in"><h2>Ai o întrebare despre renovarea ta?</h2><p>Acest site este unul de informare: prețurile de aici sunt orientative, ca să îți poți planifica renovarea. Nu preluăm deloc lucrări. Florin răspunde însă la orice speță de renovare: dacă a întâlnit-o, povestește cum a fost; dacă nu, spune cum ar proceda el. Pentru un sfat, scrie-ne pe e-mail.</p><div class="bb-btns"><a class="bb-gold" href="mailto:contact@bb007.ro">Scrie-ne pe e-mail</a><a class="bb-ghost" href="index.html#intrebare">Pune o întrebare</a></div></div></section>
+<footer>
+      <div class="wrap" style="display:block">
+        <span><strong style="color:var(--stone)">B&amp;B 007 — Băi &amp; Bucătării</strong> · Copou, Iași</span>
+        <div class="zones"><span class="chip">Iași (toate cartierele)</span>
+          <span class="chip">Copou</span>
+          <span class="chip">Bucium</span>
+          <span class="chip">Miroslava</span>
+          <span class="chip">Valea Lupului</span>
+          <span class="chip">Rediu</span>
+          <span class="chip">Bârnova</span>
+          <span class="chip">Lunca Cetățuii</span>
+          <span class="chip">Breazu</span>
+          <span class="chip">Moara de Vânt</span></div>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=61597804574477" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/@BB007Iasi" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.tiktok.com/@bb007iasi" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.instagram.com/fanghel110/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <p style="margin-top:16px"><a href="mailto:contact@bb007.ro" style="color:var(--gold-soft);font-weight:700;text-decoration:none">Scrie-ne pe e-mail</a> · <a href="mailto:contact@bb007.ro" style="color:var(--muted)">contact@bb007.ro</a></p>
+        <p class="legal" style="margin-top:16px;font-size:.82rem;color:var(--muted)"><a href="confidentialitate.html" style="color:var(--stone)">Confidențialitate</a> · <a href="termeni-continut.html" style="color:var(--stone)">Termeni de folosire a conținutului</a> · <a href="blog.html">Blog</a></p>
+      </div>
+    </footer>
+
+
+    <div class="callbar" role="navigation" aria-label="Apelare rapidă">
+      <a class="primary" href="mailto:contact@bb007.ro">Scrie-ne pe e-mail</a>
+      <a class="secondary" href="index.html#intrebare">Pune o întrebare</a>
+    </div>
+  
+  <script src="eur-lei.js" defer></script>
+  <script data-goatcounter="https://florin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+.bb-bar{display:none}
+@media (max-width:860px){
+ .bb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#161615;border-top:2px solid #B6935B;font-family:inherit}
+ .bb-bar a{flex:1;text-align:center;padding:14px 6px;font-weight:700;font-size:15px;text-decoration:none}
+ .bb-bar .bb-call{color:#D8C9AE}
+ .bb-bar .bb-form{background:#B6935B;color:#161615}
+ body{padding-bottom:52px}
+}
+.bb-cta{background:#161615;color:#f3ede2;padding:44px 18px;text-align:center}
+.bb-cta h2{color:#D8C9AE;margin:0 0 10px;font-size:26px}
+.bb-cta p{max-width:640px;margin:0 auto 20px;line-height:1.55;color:#e8e0cf}
+.bb-cta .bb-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bb-cta a{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.bb-cta .bb-gold{background:#B6935B;color:#161615}
+.bb-cta .bb-ghost{border:1px solid #B6935B;color:#D8C9AE}
+.bb-pop{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(420px,92vw);background:#1d1d1b;color:#f3ede2;border:1px solid #B6935B;border-radius:12px;padding:20px;z-index:9991;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.bb-pop h3{margin:0 28px 8px 0;color:#D8C9AE;font-size:19px}
+.bb-pop p{margin:0 0 14px;line-height:1.5;font-size:15px}
+.bb-pop .bb-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#D8C9AE;font-size:22px;cursor:pointer;line-height:1}
+.bb-pop .bb-btns{display:flex;gap:10px;flex-wrap:wrap}
+.bb-pop a{padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
+.bb-pop .bb-gold{background:#B6935B;color:#161615}
+.bb-pop .bb-ghost{border:1px solid #B6935B;color:#D8C9AE}
+.insp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.insp-grid figure{margin:0}
+.insp-grid img{width:100%;height:230px;object-fit:cover;border-radius:10px;display:block}
+.insp-grid figcaption{font-size:13px;color:#8a8172;margin-top:6px}
+.insp-wide{grid-column:1/-1}
+.insp-wide img{height:340px}
+</style>
+<div class="bb-bar"><a class="bb-call" href="mailto:contact@bb007.ro">Scrie-ne pe e-mail</a><a class="bb-form" href="index.html#intrebare">Pune o întrebare</a></div>
+
+<style>.bb-share{max-width:880px;margin:26px auto;padding:16px 20px;border:1px solid #B6935B;border-radius:12px;background:#161615;color:#D8C9AE;text-align:center;font-family:inherit}.bb-share p{margin:0 0 10px;font-size:15px}.bb-share a{display:inline-block;margin:3px 5px;padding:8px 14px;border:1px solid #B6935B;border-radius:999px;color:#D8C9AE;text-decoration:none;font-size:14px}.bb-share a:hover{background:#B6935B;color:#161615}</style><div class="bb-share"><p>Ți-a fost de folos pagina? Dă-o mai departe:</p><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbb007.ro%2Fcat-costa-renovarea-unei-bai-iasi.html" target="_blank" rel="noopener">Facebook</a><a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fbb007.ro%2Fcat-costa-renovarea-unei-bai-iasi.html&media=https%3A%2F%2Fbb007.ro%2Fimg%2Fcopou-baie-cada.webp&description=C%C3%A2t%20cost%C4%83%20renovarea%20unei%20b%C4%83i%20%C3%AEn%20Ia%C8%99i%3F%20Pre%C8%9Buri%20%E2%80%94%20B%26amp%3BB%20007" target="_blank" rel="noopener">Pinterest</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbb007.ro%2Fcat-costa-renovarea-unei-bai-iasi.html&text=C%C3%A2t%20cost%C4%83%20renovarea%20unei%20b%C4%83i%20%C3%AEn%20Ia%C8%99i%3F%20Pre%C8%9Buri%20%E2%80%94%20B%26amp%3BB%20007" target="_blank" rel="noopener">X</a></div><div id="bbA2hs" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#161615;color:#D8C9AE;border:1px solid #B6935B;border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.45)">
+<div style="display:flex;gap:10px;align-items:center">
+<img src="/icon-192.png" alt="" style="width:38px;height:38px;border-radius:9px">
+<div style="flex:1;font-size:14px;line-height:1.35"><strong style="color:#fff">B&amp;B 007 pe ecranul telefonului</strong><br><span id="bbA2hsTxt">Sfaturi și prețuri orientative, la un atins distanță.</span></div>
+<button id="bbA2hsBtn" style="background:#B6935B;color:#161615;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer">Adaugă</button>
+<button id="bbA2hsX" aria-label="Închide" style="background:transparent;color:#D8C9AE;border:0;font-size:18px;cursor:pointer;padding:4px">×</button>
+</div></div>
+<script>
+(function(){var bar=document.getElementById('bbA2hs');if(!bar)return;if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)return;try{if(sessionStorage.getItem('bbA2hsX'))return;}catch(e){}
+var dp=null;function show(){bar.style.display='block';}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show();});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)){document.getElementById('bbA2hsTxt').textContent='Apasă Partajează, apoi „Adaugă pe ecranul principal" — sfaturile rămân la un atins distanță.';document.getElementById('bbA2hsBtn').style.display='none';show();}
+document.getElementById('bbA2hsX').addEventListener('click',function(){bar.style.display='none';try{sessionStorage.setItem('bbA2hsX','1');}catch(e){}});
+document.getElementById('bbA2hsBtn').addEventListener('click',function(){if(dp){dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null;});}});
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>

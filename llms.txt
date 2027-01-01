@@ -68,3 +68,7 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 
 - [Boloboc digital](https://bb007.ro/boloboc.html): verificarea nivelului cu senzorii telefonului; orientativ, cu calibrare.
 - [Sonometru](https://bb007.ro/sonometru.html): masurarea zgomotului in decibeli cu microfonul telefonului; orientativ, neetalonat, fara inregistrare.
+
+- [Calculator de drumuri pentru mester](https://bb007.ro/calculator-drumuri.html): costul deplasarilor la un proiect — carburant, uzura masinii si timpul pe drum; rezultatul iese ca linie de transport pentru deviz.
+
+- [Intelegerea respectata](https://bb007.ro/intelegere.html): clientul si mesterul semnaleaza daca intelegerea se respecta — lucrari extra notate cand apar, cu suma si confirmarea ambelor parti, si lucrari la care s-a renuntat; situatia se trimite celeilalte parti.
