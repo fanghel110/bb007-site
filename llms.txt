@@ -63,3 +63,8 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 - [Jurnalul lucrarii](https://bb007.ro/jurnal-lucrare.html): dosarul renovarii pe proiecte — pontaj pe zile, banii dati, poze datate si documentele lucrarii; datele raman in aparatul utilizatorului.
 
 - [Scanare in lista](https://bb007.ro/scanare-lista.html): fotografiezi un text tiparit (bon, lista de materiale, deviz) si il transforma in lista de bifat; citirea se face in aparat.
+
+- [Inspectia lucrarii](https://bb007.ro/inspectie-lucrare.html): liste de verificare pe etapele renovarii, cu bifare bun/problema, nota si poza; raportul se poate trimite mesterului.
+
+- [Boloboc digital](https://bb007.ro/boloboc.html): verificarea nivelului cu senzorii telefonului; orientativ, cu calibrare.
+- [Sonometru](https://bb007.ro/sonometru.html): masurarea zgomotului in decibeli cu microfonul telefonului; orientativ, neetalonat, fara inregistrare.
