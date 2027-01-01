@@ -578,13 +578,10 @@ function tiparesteR(){
   var w = window.open("", "_blank");
   w.document.write("<html><head><title>Raport de inspectie</title></head><body style='font-family:Arial,sans-serif;max-width:700px;margin:20px auto'><pre style='white-space:pre-wrap;font-size:14px;line-height:1.5'>" + raport().replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</pre><script>window.onload=function(){window.print()}<\/script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 
-<div id="bbNav" style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#161615;border-top:2px solid #B6935B;display:flex;padding-bottom:env(safe-area-inset-bottom)">
-  <a href="aplicatie.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">⌂ Meniu</a>
-  <a href="generator-deviz.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">Deviz</a>
-  <a href="jurnal-lucrare.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">Jurnal</a>
-  <a href="intrebari-raspunsuri.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">Întrebări</a>
-</div>
-<style>body{padding-bottom:64px}</style>
+<style>.bb-bar{display:none!important}</style>
+
+<a id="bbMeniu" href="aplicatie.html" style="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,90px);z-index:9995;background:#B6935B;color:#161615;font-weight:800;font-size:16px;padding:13px 26px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s ease,opacity .25s ease;opacity:0">⌂ Meniu</a>
+<script>(function(){var b=document.getElementById("bbMeniu"),t;function show(){b.style.transform="translate(-50%,0)";b.style.opacity="1";clearTimeout(t);t=setTimeout(function(){b.style.transform="translate(-50%,90px)";b.style.opacity="0"},2600);}window.addEventListener("scroll",show,{passive:true});window.addEventListener("touchmove",show,{passive:true});})();</script>
 </body></html>");
   w.document.close();
 }
@@ -675,12 +672,9 @@ document.getElementById('bbA2hsBtn').addEventListener('click',function(){if(dp){
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 
-<div id="bbNav" style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#161615;border-top:2px solid #B6935B;display:flex;padding-bottom:env(safe-area-inset-bottom)">
-  <a href="aplicatie.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">⌂ Meniu</a>
-  <a href="generator-deviz.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">Deviz</a>
-  <a href="jurnal-lucrare.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">Jurnal</a>
-  <a href="intrebari-raspunsuri.html" style="flex:1;text-align:center;padding:14px 4px;color:#D8C9AE;text-decoration:none;font-weight:700;font-size:16px">Întrebări</a>
-</div>
-<style>body{padding-bottom:64px}</style>
+<style>.bb-bar{display:none!important}</style>
+
+<a id="bbMeniu" href="aplicatie.html" style="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,90px);z-index:9995;background:#B6935B;color:#161615;font-weight:800;font-size:16px;padding:13px 26px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s ease,opacity .25s ease;opacity:0">⌂ Meniu</a>
+<script>(function(){var b=document.getElementById("bbMeniu"),t;function show(){b.style.transform="translate(-50%,0)";b.style.opacity="1";clearTimeout(t);t=setTimeout(function(){b.style.transform="translate(-50%,90px)";b.style.opacity="0"},2600);}window.addEventListener("scroll",show,{passive:true});window.addEventListener("touchmove",show,{passive:true});})();</script>
 </body>
 </html>
