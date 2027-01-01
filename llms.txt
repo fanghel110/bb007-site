@@ -67,6 +67,7 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 - [Inspectia lucrarii](https://bb007.ro/inspectie-lucrare.html): liste de verificare pe etapele renovarii, cu bifare bun/problema, nota si poza; raportul se poate trimite mesterului.
 
 - [Boloboc digital](https://bb007.ro/boloboc.html): verificarea nivelului cu senzorii telefonului; orientativ, cu calibrare.
+- [Înclinometru](https://bb007.ro/inclinometru.html): măsurarea unghiului cu senzorii telefonului (acoperiș, căpriori, scări, rampe); grade, pantă în procente și cm la metru; orientativ.
 - [Sonometru](https://bb007.ro/sonometru.html): masurarea zgomotului in decibeli cu microfonul telefonului; orientativ, neetalonat, fara inregistrare.
 
 - [Calculator de drumuri pentru mester](https://bb007.ro/calculator-drumuri.html): costul deplasarilor la un proiect — carburant, uzura masinii si timpul pe drum; rezultatul iese ca linie de transport pentru deviz.
