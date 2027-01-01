@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Lista de cumpărături pentru renovare — necesarul proiectului, de bifat la magazin</title>
+    <title>Listă de cumpărături și agendă — client și meșter, date și totaluri separate</title>
     <link rel="canonical" href="https://bb007.ro/lista-cumparaturi.html" />
     <meta name="robots" content="index, follow" />
     <meta name="geo.region" content="RO-IS" />
@@ -475,15 +475,15 @@
 <div class="wrap hero-grid">
 <div class="hero-copy">
 <hr class="rule" />
-<h1>Lista de cumpărături — <em>necesarul proiectului, la tine în buzunar</em></h1>
-<p class="lede">Adaugi produsele unul câte unul sau primești necesarul calculat din unealta de materiale. Bifezi ce ai pus în coș, vezi totalul estimat și poți trimite lista celeilalte părți, exact cum e.</p>
+<h1>Lista de cumpărături și agendă — <em>pentru client și pentru meșter</em></h1>
+<p class="lede">Aceeași listă pentru amândoi: fiecare produs are cine îl cumpără — clientul sau meșterul — și data la care trebuie luat. Lista le ține în ordine ca o agendă: restante, azi, urmează. Totalurile se văd separat, pe fiecare parte, și agenda se poate descărca în calendarul telefonului.</p>
 </div>
 </div>
 </section>
 <section>
 <div class="wrap">
 <div class="bb-scurt" style="max-width:880px;margin:0 auto 8px;padding:16px 20px;border:1px solid #B6935B;border-radius:12px">
-<p style="margin:0"><strong>RĂSPUNS SCURT:</strong> lista trăiește în telefonul tău, fără cont: adaugi ce ai de luat, bifezi la magazin și vezi totalul estimat — aceeași listă pentru client și pentru meșter.</p>
+<p style="margin:0"><strong>RĂSPUNS SCURT:</strong> lista trăiește în telefonul tău, fără cont: adaugi produsul, cine îl cumpără și data; agenda le ordonează singură, iar totalurile ies separat — cât cumpără clientul, cât cumpără meșterul.</p>
 </div>
 <div style="max-width:880px;margin:0 auto">
 
@@ -494,13 +494,20 @@
 <option>buc</option><option>cutii</option><option>saci</option><option>litri</option><option>kg</option><option>m²</option><option>m</option><option>pachete</option><option>set</option>
 </select></label></p>
 <p><label>Preț pe unitate (lei, opțional)<br /><input id="lPret" type="number" min="0" step="0.01" placeholder="—" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+<p><label>Cine cumpără<br />
+<select id="lCine" style="width:100%;padding:12px;margin-top:4px;font-size:17px">
+<option value="client">Clientul</option><option value="mester">Meșterul</option><option value="">Nu contează</option>
+</select></label></p>
+<p><label>Data cumpărării (agenda, opțional)<br /><input id="lData" type="date" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
 <p><button type="button" class="btn btn-gold" onclick="adauga()">Adaugă în listă</button></p>
 <h2>Lista ta</h2>
 <div id="lLista"></div>
 <p style="font-size:19px">Total estimat: <strong id="lTotal">0 lei</strong></p>
+<p style="font-size:16px">Din care — clientul: <strong id="lTotalClient">0 lei</strong> · meșterul: <strong id="lTotalMester">0 lei</strong></p>
 <p><button type="button" class="btn" onclick="copiaza()">Copiază lista</button>
 <button type="button" class="btn" onclick="window.print()">Tipărește</button>
-<button type="button" class="btn" onclick="stergeBifate()">Șterge bifatele</button></p>
+<button type="button" class="btn" onclick="stergeBifate()">Șterge bifatele</button>
+<button type="button" class="btn" onclick="descarcaAgenda()">Descarcă agenda în calendar (.ics)</button></p>
 <p>Lista rămâne doar în telefonul tău — nu pleacă nicăieri și nu cere cont. Din calculatorul de materiale, necesarul ajunge aici cu un singur buton.</p>
 
 <h2>Întrebări frecvente</h2>
@@ -510,6 +517,8 @@
 <p>Da: în calculatorul de materiale apeși „Trimite în lista de cumpărături", iar pozițiile — plăci, adeziv, chit, vopsea, parchet — apar aici gata de bifat. Poți adăuga oricând și alte produse, manual.</p>
 <h3>Lista mea ajunge undeva pe internet?</h3>
 <p>Nu. Rămâne în memoria telefonului tău, în browser — fără cont, fără trimitere, fără urmărire. Dacă ștergi datele browserului, se șterge și lista; tipărește-o dacă vrei o copie de siguranță.</p>
+<h3>Cum funcționează agenda din listă?</h3>
+<p>Fiecare produs poate avea o dată de cumpărare. Lista le ordonează singură — restante, azi, urmează — iar butonul „Descarcă agenda în calendar" face un fișier pe care telefonul îl adaugă în calendarul tău, cu câte un eveniment pe zi. Totalurile ies separat: cât cumpără clientul, cât cumpără meșterul, din prețurile pe care le-ai pus.</p>
 <p style="margin-top:22px"><em>Scrie în contract. Hârtia ține cu amândoi.</em></p>
 </div>
 </div>
@@ -520,25 +529,54 @@ var KEY = "bb007cumparaturi";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ return []; } }
 function save(l){ localStorage.setItem(KEY, JSON.stringify(l)); }
 function fmt(n){ return n.toLocaleString("ro-RO", {maximumFractionDigits: 2}); }
+function azi(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function dataRo(iso){ var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+function grup(x){
+  if (!x.d) return "Fără dată";
+  if (x.d < azi()) return x.b ? "Fără dată" : "Restante";
+  if (x.d === azi()) return "Azi";
+  return "Urmează";
+}
 function render(){
-  var l = load(), box = document.getElementById("lLista"), tot = 0, html = "";
-  if (!l.length) html = "<p>Lista e goala. Adauga primul produs mai sus.</p>";
-  l.forEach(function(x, i){
-    var pr = parseFloat(x.p) || 0, sub = pr * (parseFloat(x.c) || 0); tot += sub;
-    html += '<p style="display:flex;gap:10px;align-items:center;border:1px solid #B6935B;border-radius:10px;padding:10px 12px">'
-      + '<input type="checkbox" onchange="bifeaza(' + i + ')" ' + (x.b ? "checked" : "") + ' style="width:24px;height:24px" />'
-      + '<span style="flex:1;' + (x.b ? "text-decoration:line-through;opacity:.6" : "") + '"><strong>' + x.n + '</strong><br />'
-      + x.c + " " + x.u + (pr ? " × " + fmt(pr) + " lei = " + fmt(sub) + " lei" : "") + '</span>'
-      + '<button type="button" onclick="sterge(' + i + ')" style="padding:8px 12px">✕</button></p>';
-  });
-  box.innerHTML = html;
+  var l = load(), box = document.getElementById("lLista");
+  var tot = 0, totC = 0, totM = 0;
+  l.forEach(function(x){ var pr = parseFloat(x.p) || 0, sub = pr * (parseFloat(x.c) || 0); tot += sub; if (x.cine === "client") totC += sub; if (x.cine === "mester") totM += sub; });
+  if (!l.length){ box.innerHTML = "<p>Lista e goala. Adauga primul produs mai sus.</p>"; }
+  else {
+    var ordine = ["Restante", "Azi", "Urmează", "Fără dată"];
+    var items = l.map(function(x, i){ return {x: x, i: i}; });
+    items.sort(function(a, b){
+      var ga = ordine.indexOf(grup(a.x)), gb = ordine.indexOf(grup(b.x));
+      if (ga !== gb) return ga - gb;
+      var da = a.x.d || "9999", db = b.x.d || "9999";
+      return da < db ? -1 : da > db ? 1 : a.i - b.i;
+    });
+    var html = "", gCur = null;
+    items.forEach(function(it){
+      var x = it.x, i = it.i, g = grup(x);
+      if (g !== gCur){ gCur = g; html += '<h3 style="margin:18px 0 8px">' + g + "</h3>"; }
+      var pr = parseFloat(x.p) || 0, sub = pr * (parseFloat(x.c) || 0);
+      var meta = x.c + " " + x.u + (pr ? " × " + fmt(pr) + " lei = " + fmt(sub) + " lei" : "");
+      if (x.d) meta += " · " + dataRo(x.d);
+      if (x.cine === "client") meta += " · cumpără clientul";
+      if (x.cine === "mester") meta += " · cumpără meșterul";
+      html += '<p style="display:flex;gap:10px;align-items:center;border:1px solid #B6935B;border-radius:10px;padding:10px 12px">'
+        + '<input type="checkbox" onchange="bifeaza(' + i + ')" ' + (x.b ? "checked" : "") + ' style="width:24px;height:24px" />'
+        + '<span style="flex:1;' + (x.b ? "text-decoration:line-through;opacity:.6" : "") + '"><strong>' + x.n + "</strong><br />" + meta + "</span>"
+        + '<button type="button" onclick="sterge(' + i + ')" style="padding:8px 12px">✕</button></p>';
+    });
+    box.innerHTML = html;
+  }
   document.getElementById("lTotal").textContent = fmt(tot) + " lei";
+  document.getElementById("lTotalClient").textContent = fmt(totC) + " lei";
+  document.getElementById("lTotalMester").textContent = fmt(totM) + " lei";
 }
 function adauga(){
   var n = document.getElementById("lNume").value.trim(); if (!n){ alert("Scrie ce cumperi."); return; }
   var l = load();
   l.push({n: n, c: parseFloat(document.getElementById("lCant").value) || 1,
-          u: document.getElementById("lUm").value, p: document.getElementById("lPret").value, b: 0});
+          u: document.getElementById("lUm").value, p: document.getElementById("lPret").value, b: 0,
+          cine: document.getElementById("lCine").value, d: document.getElementById("lData").value || ""});
   save(l); document.getElementById("lNume").value = ""; render();
 }
 function bifeaza(i){ var l = load(); l[i].b = l[i].b ? 0 : 1; save(l); render(); }
@@ -546,9 +584,41 @@ function sterge(i){ var l = load(); l.splice(i, 1); save(l); render(); }
 function stergeBifate(){ save(load().filter(function(x){ return !x.b; })); render(); }
 function copiaza(){
   var l = load();
-  var t = "Lista de cumparaturi (bb007.ro):\n" + l.map(function(x){ return (x.b ? "[x] " : "[ ] ") + x.n + " — " + x.c + " " + x.u; }).join("\n") +
-    "\nScrie in contract. Hartia tine cu amandoi.";
+  var t = "Lista de cumparaturi si agenda (bb007.ro):
+" + l.map(function(x){
+    return (x.b ? "[x] " : "[ ] ") + x.n + " — " + x.c + " " + x.u + (x.d ? " · " + dataRo(x.d) : "") + (x.cine === "client" ? " · clientul" : x.cine === "mester" ? " · mesterul" : "");
+  }).join("
+") + "
+Scrie in contract. Hartia tine cu amandoi.";
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ alert("Lista a fost copiata."); });
+}
+function descarcaAgenda(){
+  var l = load().filter(function(x){ return x.d && !x.b; });
+  if (!l.length){ alert("Niciun produs cu data, nebifat. Pune date pe produse si agenda se poate descarca."); return; }
+  var peZile = {};
+  l.forEach(function(x){ (peZile[x.d] = peZile[x.d] || []).push(x); });
+  var ics = "BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//bb007.ro//cumparaturi//RO
+";
+  Object.keys(peZile).sort().forEach(function(d){
+    var desc = peZile[d].map(function(x){ return x.n + " — " + x.c + " " + x.u + (x.cine === "client" ? " (clientul)" : x.cine === "mester" ? " (mesterul)" : ""); }).join("
+");
+    ics += "BEGIN:VEVENT
+UID:" + d + "@bb007.ro
+DTSTART;VALUE=DATE:" + d.replace(/-/g, "") + "
+SUMMARY:Cumparaturi renovare — " + peZile[d].length + " produse
+DESCRIPTION:" + desc.replace(/,/g, "\,") + "
+END:VEVENT
+";
+  });
+  ics += "END:VCALENDAR
+";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], {type: "text/calendar"}));
+  a.download = "agenda-cumparaturi-bb007.ics";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 }
 document.addEventListener("DOMContentLoaded", render);
 </script>
