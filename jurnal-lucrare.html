@@ -501,14 +501,14 @@
           <p><label>Bani dați (lei)<br /><input id="jBani" type="number" min="0" step="1" style="width:100%;padding:10px;margin-top:4px" /></label></p>
           <p><label>Tipul plății<br /><select id="jTip" style="width:100%;padding:10px;margin-top:4px"><option>Plată etapă</option><option>Avans</option><option>Materiale</option><option>Altul</option></select></label></p>
           <p><label>Observații<br /><input id="jObs" type="text" style="width:100%;padding:10px;margin-top:4px" /></label></p>
-          <p><label>Poza etapei (opțional)<br /><input id="jPoza" type="file" accept="image/*" style="width:100%;padding:10px;margin-top:4px" /></label></p>
+          <p><label for="jPoza" class="btn btn-gold" style="display:block;text-align:center;cursor:pointer">Adaugă poza etapei (opțional)</label><input id="jPoza" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" /></p>
           <img id="jPozaPrev" alt="Previzualizarea pozei etapei" style="display:none;max-width:220px;border-radius:8px" />
           <p><button type="button" class="btn btn-gold" onclick="adauga()">Adaugă ziua în jurnal</button></p>
           <p id="totaluri" style="font-weight:700"></p>
           <div id="zileBox"></div>
           <h3>Documentele lucrării</h3>
           <p><label>Tipul documentului<br /><select id="dTip" style="width:100%;padding:10px;margin-top:4px"><option>Contract</option><option>Deviz</option><option>Factură</option><option>Chitanță</option><option>Alt document</option></select></label></p>
-          <p><label>Poza documentului<br /><input id="dPoza" type="file" accept="image/*" style="width:100%;padding:10px;margin-top:4px" /></label></p>
+          <p><label for="dPoza" class="btn btn-gold" style="display:block;text-align:center;cursor:pointer">Fotografiază documentul</label><input id="dPoza" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" /></p>
           <img id="dPozaPrev" alt="Previzualizarea documentului" style="display:none;max-width:220px;border-radius:8px" />
           <p><button type="button" class="btn btn-gold" onclick="adaugaDoc()">Pune documentul în dosar</button></p>
           <div id="docBox"></div>
@@ -719,7 +719,7 @@ document.addEventListener("DOMContentLoaded", function(){
   <script src="eur-lei.js" defer></script>
   <script data-goatcounter="https://florin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-.bb-bar{display:none}
+.bb-bar{display:none!important}
 @media (max-width:860px){
  .bb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#161615;border-top:2px solid #B6935B;font-family:inherit}
  .bb-bar a{flex:1;text-align:center;padding:14px 6px;font-weight:700;font-size:15px;text-decoration:none}

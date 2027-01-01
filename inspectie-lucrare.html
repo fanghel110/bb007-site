@@ -491,7 +491,7 @@
           <div id="iPuncte"></div>
           <p id="iRezumat" style="font-weight:700"></p>
           <p><label>Notă la inspecție<br /><textarea id="iNota" rows="3" style="width:100%;padding:10px;margin-top:4px"></textarea></label></p>
-          <p><label>Poza inspecției (opțional)<br /><input id="iPoza" type="file" accept="image/*" style="width:100%;padding:10px;margin-top:4px" /></label></p>
+          <p><label for="iPoza" class="btn btn-gold" style="display:block;text-align:center;cursor:pointer">Adaugă poza inspecției (opțional)</label><input id="iPoza" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" /></p>
           <img id="iPozaPrev" alt="Poza inspecției" style="display:none;max-width:220px;border-radius:8px" />
           <p>
             <button type="button" class="btn btn-gold" onclick="copiazaR()">Copiază raportul</button>
@@ -619,7 +619,7 @@ document.addEventListener("DOMContentLoaded", construieste);
   <script src="eur-lei.js" defer></script>
   <script data-goatcounter="https://florin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-.bb-bar{display:none}
+.bb-bar{display:none!important}
 @media (max-width:860px){
  .bb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#161615;border-top:2px solid #B6935B;font-family:inherit}
  .bb-bar a{flex:1;text-align:center;padding:14px 6px;font-weight:700;font-size:15px;text-decoration:none}

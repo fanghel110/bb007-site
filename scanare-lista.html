@@ -487,7 +487,7 @@
           <p style="margin:0"><strong>RĂSPUNS SCURT:</strong> poza rămâne în telefonul tău; citirea se face pe loc, în pagină. Merge cu text tipărit, nu cu scris de mână.</p>
         </div>
         <div style="max-width:880px;margin:0 auto">
-          <p><label>Poza cu textul tipărit<br /><input id="sPoza" type="file" accept="image/*" style="width:100%;padding:10px;margin-top:4px" /></label></p>
+          <p><label for="sPoza" class="btn btn-gold" style="display:block;text-align:center;cursor:pointer">Fotografiază textul tipărit</label><input id="sPoza" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" /></p>
           <img id="sPrev" alt="Poza de scanat" style="display:none;max-width:320px;border-radius:8px" />
           <p><button id="sCiteste" type="button" class="btn btn-gold" onclick="citeste()" disabled>Citește textul din poză</button></p>
           <p id="sStare" style="font-weight:700"></p>
@@ -581,7 +581,7 @@ function copiazaLista(){
   <script src="eur-lei.js" defer></script>
   <script data-goatcounter="https://florin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-.bb-bar{display:none}
+.bb-bar{display:none!important}
 @media (max-width:860px){
  .bb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#161615;border-top:2px solid #B6935B;font-family:inherit}
  .bb-bar a{flex:1;text-align:center;padding:14px 6px;font-weight:700;font-size:15px;text-decoration:none}
