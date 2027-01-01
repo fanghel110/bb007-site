@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-<title>B&B 007 — Blog</title>
+<title>B&amp;B 007 — Blog</title>
 <link>https://bb007.ro/blog.html</link>
 <description>Îndrumări pentru clienți și pentru meșteri, din 25 de ani de meserie: prețuri explicate, greșeli de evitat, spețe reale.</description>
 <language>ro</language>
+<item>
+<title>Legenda vinde produsul: de ce un meșter cu renume te poate dezamăgi — B&amp;B 007</title>
+<link>https://bb007.ro/blog-legenda-vinde-produsul.html</link>
+<guid>https://bb007.ro/blog-legenda-vinde-produsul.html</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0200</pubDate>
+<description>Renumele arată ce a făcut un meșter sau o firmă în trecut, nu ce poate face astăzi, la lucrarea ta. De ce poate dezamăgi tocmai un nume mare — și ce apără cu adevărat ambele părți: vigilența, totul în scris, evaluarea săptămânală și retenția dedusă la timp. Din experiența lui Florin.</description>
+</item>
 <item>
 <title>De ce crește costul unei renovări pe parcurs — și cum se strică înțelegerea dintre client și meșter — B&amp;B 007</title>
 <link>https://bb007.ro/blog-de-ce-creste-costul-renovarii.html</link>
