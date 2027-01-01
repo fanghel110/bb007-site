@@ -487,9 +487,11 @@
         </div>
         <div style="max-width:880px;margin:0 auto">
           <p><label for="sPoza" class="btn btn-gold" style="display:block;text-align:center;cursor:pointer">Fotografiază textul tipărit</label><input id="sPoza" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" /></p>
-          <img id="sPrev" alt="Poza de scanat" style="display:none;max-width:320px;border-radius:8px" />
+          <img id="sPrev" alt="Poza de scanat" style="display:none;width:100%;max-width:420px;border-radius:8px" />
           <p><button id="sCiteste" type="button" class="btn btn-gold" onclick="citeste()" disabled>Citește textul din poză</button></p>
+          <p><button id="sRot" type="button" class="btn" style="border:1px solid #B6935B;color:#D8C9AE;background:transparent" onclick="roteste()" disabled>Rotește poza (dacă e culcată)</button></p>
           <p id="sStare" style="font-weight:700"></p>
+          <p style="color:#B9AC93;font-size:15px">Scrisul de mână nu îl citește bine niciun program gratuit în browser. Pentru scris de mână, telefonul tău îl citește singur: pe iPhone, deschide poza în aplicația Poze și ține apăsat pe text — îl poți copia; pe Android, deschide poza cu Google Lens.</p>
           <p><label>Textul citit (îl poți corecta)<br /><textarea id="sText" rows="8" style="width:100%;padding:10px;margin-top:4px"></textarea></label></p>
           <p><button type="button" class="btn btn-gold" onclick="faLista()">Fă lista din text</button></p>
           <div id="sLista"></div>
@@ -501,29 +503,58 @@
         <h3>Poza mea ajunge undeva?</h3>
         <p>Nu. Citirea se face în telefonul tău, în pagină. Singurul lucru descărcat de pe internet, o singură dată, este motorul de citire a literelor (câțiva MB).</p>
         <h3>Cum iese mai bine?</h3>
-        <p>Poza dreaptă, lumină bună, textul cât mai mare în cadru. Dacă o linie iese greșit, o poți corecta direct în căsuța de text înainte să faci lista.</p>
+        <p>Poza dreaptă, lumină bună, textul cât mai mare în cadru. Dacă poza e culcată, apasă „Rotește poza" până stă drept — citirea iese mult mai bună. Înainte de citire, pagina mărește și curăță singură poza. Dacă o linie iese greșit, o poți corecta direct în căsuța de text înainte să faci lista.</p>
         <p style="margin-top:22px"><em>Scrie în contract. Hârtia ține cu amândoi.</em></p>
       </div>
     </section>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
-var sursaPoza = null;
+var pozaImg = null, rotatie = 0;
 document.getElementById("sPoza").addEventListener("change", function(e){
   var f = e.target.files[0]; if (!f) return;
   var r = new FileReader();
   r.onload = function(){
-    sursaPoza = r.result;
-    var pv = document.getElementById("sPrev"); pv.src = r.result; pv.style.display = "block";
-    document.getElementById("sCiteste").disabled = false;
+    var im = new Image();
+    im.onload = function(){
+      pozaImg = im; rotatie = 0; arata();
+      document.getElementById("sCiteste").disabled = false;
+      document.getElementById("sRot").disabled = false;
+    };
+    im.src = r.result;
   };
   r.readAsDataURL(f);
 });
+function canvasRotit(factor){
+  var w = pozaImg.naturalWidth, h = pozaImg.naturalHeight;
+  var schimb = (rotatie % 180 !== 0);
+  var cw = schimb ? h : w, ch = schimb ? w : h;
+  var sc = Math.min(1, 2200 / Math.max(cw, ch)) * (factor || 1);
+  var c = document.createElement("canvas");
+  c.width = Math.round(cw * sc); c.height = Math.round(ch * sc);
+  var x = c.getContext("2d");
+  x.translate(c.width / 2, c.height / 2);
+  x.rotate(rotatie * Math.PI / 180);
+  x.scale(sc, sc);
+  x.drawImage(pozaImg, -w / 2, -h / 2);
+  return c;
+}
+function arata(){
+  var pv = document.getElementById("sPrev");
+  pv.src = canvasRotit(0.45).toDataURL("image/jpeg", 0.85);
+  pv.style.display = "block";
+}
+function roteste(){ if (!pozaImg) return; rotatie = (rotatie + 90) % 360; arata(); }
 function citeste(){
-  if (!sursaPoza || typeof Tesseract === "undefined"){ alert("Motorul de citire nu s-a incarcat inca. Verifica netul si mai incearca o data."); return; }
+  if (!pozaImg || typeof Tesseract === "undefined"){ alert("Motorul de citire nu s-a incarcat inca. Verifica netul si mai incearca o data."); return; }
   var st = document.getElementById("sStare");
   st.textContent = "Se citeste... 0%";
-  Tesseract.recognize(sursaPoza, "ron", { logger: function(m){
+  var c = canvasRotit(1);
+  var c2 = document.createElement("canvas"); c2.width = c.width; c2.height = c.height;
+  var x2 = c2.getContext("2d");
+  try { x2.filter = "grayscale(1) contrast(1.4) brightness(1.05)"; } catch(e){}
+  x2.drawImage(c, 0, 0);
+  Tesseract.recognize(c2, "ron", { logger: function(m){
     if (m.status === "recognizing text") st.textContent = "Se citeste... " + Math.round(m.progress * 100) + "%";
   }}).then(function(res){
     document.getElementById("sText").value = res.data.text.trim();
@@ -545,7 +576,7 @@ function faLista(){
 }
 function copiazaLista(){
   var itemi = [];
-  document.querySelectorAll("#sLista span").forEach(function(s){ itemi.push("☐ " + s.textContent); });
+  document.querySelectorAll("#sLista span").forEach(function(s){ itemi.push("\u2610 " + s.textContent); });
   if (navigator.clipboard && itemi.length) navigator.clipboard.writeText("LISTA MEA (de pe bb007.ro)\n" + itemi.join("\n")).then(function(){ alert("Lista a fost copiata."); });
 }
 </script>
@@ -635,5 +666,15 @@ document.getElementById('bbA2hsBtn').addEventListener('click',function(){if(dp){
 
 <p style="text-align:center;margin:30px 0 6px"><a href="aplicatie.html" style="color:#B6935B;font-weight:700;font-size:17px">← Înapoi la uneltele aplicației</a></p>
 
+
+<style>
+/* compatibilitate platforme: iOS, Android, desktop */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%}
+input,select,textarea{font-size:16px}
+button,.btn{min-height:48px}
+</style>
 </body>
 </html>
