@@ -2019,5 +2019,6 @@ document.getElementById('bbA2hsX').addEventListener('click',function(){bar.style
 document.getElementById('bbA2hsBtn').addEventListener('click',function(){if(dp){dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null;});}});
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>
 </html>
