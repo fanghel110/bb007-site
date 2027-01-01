@@ -477,7 +477,7 @@
         <div class="hero-copy">
           <hr class="rule" />
           <h1>Calculator de drumuri — <em>pentru meșter: cât te costă drumul la lucrare</em></h1>
-          <p class="lede">Introduci distanța, zilele de lucrare, mașina și consumul ei — și afli costul adevărat al drumurilor: carburant, uzură și timpul tău pe drum. Rezultatul iese ca linie de transport, gata de pus în deviz.</p>
+          <p class="lede">Introduci distanța, zilele de lucrare, mașina și consumul ei — și afli costul adevărat al drumurilor: carburant, uzură și timpul tău pe drum. Rezultatul iese ca linie de transport, gata de pus în deviz. Sau apeși „Pornește cursa” și GPS-ul telefonului înregistrează drumul făcut, cu distanță, timp și cost — cursele rămân în agendă și ies raport pe orice perioadă.</p>
         </div>
       </div>
     </section>
@@ -502,6 +502,22 @@
           <p style="font-size:22px">TOTAL DRUMURI: <strong id="rTotal">—</strong><br /><span id="rZi" style="font-size:16px">—</span></p>
           <p><button type="button" class="btn btn-gold" onclick="copiazaLinie()">Copiază linia de transport pentru deviz</button></p>
         </div>
+<div style="max-width:880px;margin:0 auto">
+<h2>Înregistrează cursa cu GPS</h2>
+<p>Pentru navigație, trafic, gropi și poliție, folosește aplicațiile făcute pentru asta — pagina noastră nu le copiază:</p>
+<p style="margin:12px 0"><a class="btn btn-gold" href="https://waze.com/ul" target="_blank" rel="noopener">Deschide Waze</a> <a class="btn btn-ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">Deschide Google Maps</a></p>
+<p>Pentru evidența ta, înregistrarea e aici: apeși la plecare, apeși la sosire. Pagina măsoară distanța și timpul din GPS, le prețuiește cu consumul, prețul carburantului, uzura și tariful tău de mai sus, și salvează cursa în agenda de mai jos — totul în telefonul tău, fără cont și fără trimitere undeva. Ține pagina deschisă în timpul cursei și acordă permisiunea de locație.</p>
+<p style="margin-top:14px"><button type="button" class="btn btn-gold" id="btnCursa" onclick="pornesteOpreste()">Pornește cursa</button></p>
+<p style="font-size:22px">Distanță: <strong id="cKm">0,0 km</strong> · Timp: <strong id="cTimp">0 min</strong></p>
+<p id="cStare" style="font-size:14px;color:#b6ae9c"></p>
+<h2>Agenda curselor</h2>
+<div id="curseLista"></div>
+<h2>Raport pe perioadă</h2>
+<p><label>De la<br /><input id="rDeLa" type="date" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+<p><label>Până la<br /><input id="rPana" type="date" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+<p><button type="button" class="btn btn-gold" onclick="raport()">Fă raportul</button> <button type="button" class="btn" onclick="copiazaRaport()">Copiază raportul</button></p>
+<div id="raportIesire" style="margin-top:12px"></div>
+</div>
         <h2>Întrebări frecvente</h2>
         <h3>De ce să-mi calculez drumurile separat?</h3>
         <p>Pentru că drumul e cost, nu favoare: carburantul, uzura mașinii și orele pierdute pe drum se adună. La o lucrare de două săptămâni cu 15 km dus, trec ușor de o mie de lei. Dacă nu-i pui în deviz ca linie de transport, îi plătești din manoperă — adică din buzunarul tău.</p>
@@ -509,7 +525,11 @@
         <p>O sumă mică pe fiecare kilometru, pentru anvelope, ulei, frâne și reparațiile care vin din mers: de exemplu 0,30 lei/km. Mașina nu merge doar cu carburant; cine uită uzura își cumpără reparațiile din profit.</p>
         <h3>Clientul acceptă o linie de transport în deviz?</h3>
         <p>Mai ușor decât o sumă rotundă fără explicație: linia arată kilometrii, zilele și calculul. Transparența liniștește ambele părți — scrie în contract, hârtia ține cu amândoi.</p>
-        <p style="margin-top:22px"><em>Scrie în contract. Hârtia ține cu amândoi.</em></p>
+        <h3>Înlocuiește aplicația asta pe Waze?</h3>
+<p>Nu, și nici nu încearcă: navigația cu trafic în timp real, gropi și poliție cere o rețea de milioane de șoferi — pentru asta ai butoanele Waze și Google Maps mai sus. Aplicația noastră face ce nu face Waze: ține evidența curselor tale, cu costuri, în agenda ta, și scoate raportul pe perioadă.</p>
+<h3>Cât de exactă e distanța din GPS?</h3>
+<p>Orientativă: depinde de semnalul GPS al telefonului. În oraș, printre clădiri, poate sări cu câțiva metri pe punct; pagina ignoră punctele imprecise. Pentru evidența costurilor e suficientă; pentru măsurători oficiale rămâne kilometrajul mașinii.</p>
+<p style="margin-top:22px"><em>Scrie în contract. Hârtia ține cu amândoi.</em></p>
       </div>
     </section>
 
@@ -543,6 +563,92 @@ function copiazaLinie(){
 });
 document.addEventListener("DOMContentLoaded", calc);
 </script>
+<script>
+var CKEY = "bb007curse";
+function cLoad(){ try { return JSON.parse(localStorage.getItem(CKEY) || "[]"); } catch(e){ return []; } }
+function cSave(l){ localStorage.setItem(CKEY, JSON.stringify(l)); }
+function hav(a, b){
+  var R = 6371000, dLa = (b.lat - a.lat) * Math.PI / 180, dLo = (b.lng - a.lng) * Math.PI / 180;
+  var x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+var mers = null, watchId = null, crono = null;
+function pornesteOpreste(){ mers ? opreste() : porneste(); }
+function porneste(){
+  if (!("geolocation" in navigator)){ alert("Acest aparat/browser nu da acces la locatie."); return; }
+  mers = {start: Date.now(), km: 0, ult: null};
+  watchId = navigator.geolocation.watchPosition(function(pos){
+    if (!mers) return;
+    if (pos.coords.accuracy && pos.coords.accuracy > 60) return;
+    var p = {lat: pos.coords.latitude, lng: pos.coords.longitude};
+    if (mers.ult){
+      var d = hav(mers.ult, p);
+      if (d >= 8 && d < 1000){ mers.km += d / 1000; mers.ult = p; }
+    } else mers.ult = p;
+    document.getElementById("cKm").textContent = mers.km.toFixed(1).replace(".", ",") + " km";
+  }, function(){ document.getElementById("cStare").textContent = "Locatia nu e accesibila — verifica permisiunea de locatie."; }, {enableHighAccuracy: true, maximumAge: 3000});
+  crono = setInterval(function(){
+    if (!mers) return;
+    var min = Math.floor((Date.now() - mers.start) / 60000);
+    document.getElementById("cTimp").textContent = min + " min";
+  }, 5000);
+  document.getElementById("btnCursa").textContent = "Oprește și salvează cursa";
+  document.getElementById("cStare").textContent = "Se inregistreaza... tine pagina deschisa.";
+}
+function opreste(){
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  if (crono) clearInterval(crono);
+  var min = Math.max(1, Math.round((Date.now() - mers.start) / 60000));
+  var km = mers.km;
+  var consum = val("dConsum"), pret = val("dPret"), tarif = val("dTarif"), uzuraKm = val("dUzura");
+  var carb = km * consum / 100 * pret, uzu = km * uzuraKm, timpLei = min / 60 * tarif;
+  var l = cLoad();
+  l.push({t: new Date(mers.start).toISOString(), km: Math.round(km * 10) / 10, min: min,
+          carb: Math.round(carb), uzu: Math.round(uzu), timp: Math.round(timpLei), total: Math.round(carb + uzu + timpLei)});
+  cSave(l);
+  mers = null;
+  document.getElementById("btnCursa").textContent = "Pornește cursa";
+  document.getElementById("cStare").textContent = "Cursa a fost salvata in agenda de mai jos.";
+  renderCurse();
+}
+function dataRo(iso){ var p = iso.slice(0, 10).split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+function renderCurse(){
+  var l = cLoad(), box = document.getElementById("curseLista");
+  if (!l.length){ box.innerHTML = "<p>Nicio cursa inregistrata inca.</p>"; return; }
+  var items = l.map(function(x, i){ return {x: x, i: i}; }).sort(function(a, b){ return a.x.t < b.x.t ? 1 : -1; });
+  var html = "", zi = null;
+  items.forEach(function(it){
+    var x = it.x, z = x.t.slice(0, 10);
+    if (z !== zi){ zi = z; html += '<h3 style="margin:16px 0 8px">' + dataRo(x.t) + "</h3>"; }
+    html += '<p style="display:flex;gap:10px;align-items:center;border:1px solid #B6935B;border-radius:10px;padding:10px 12px"><span style="flex:1"><strong>' + String(x.km).replace(".", ",") + " km</strong> · " + x.min + " min · cost " + fmt(x.total) + " lei<br />"
+      + '<span style="font-size:14px;color:#b6ae9c">carburant ' + fmt(x.carb) + " lei · uzura " + fmt(x.uzu) + " lei · timp " + fmt(x.timp) + " lei</span></span>"
+      + '<button type="button" onclick="stergeCursa(' + it.i + ')" style="padding:8px 12px">✕</button></p>';
+  });
+  box.innerHTML = html;
+}
+function stergeCursa(i){ var l = cLoad(); l.splice(i, 1); cSave(l); renderCurse(); }
+var raportText = "";
+function raport(){
+  var de = document.getElementById("rDeLa").value, pa = document.getElementById("rPana").value;
+  var l = cLoad().filter(function(x){ var z = x.t.slice(0, 10); return (!de || z >= de) && (!pa || z <= pa); });
+  var box = document.getElementById("raportIesire");
+  if (!l.length){ box.innerHTML = "<p>Nicio cursa in perioada aleasa.</p>"; raportText = ""; return; }
+  var km = 0, min = 0, carb = 0, uzu = 0, timp = 0, total = 0, peZile = {};
+  l.forEach(function(x){ km += x.km; min += x.min; carb += x.carb; uzu += x.uzu; timp += x.timp; total += x.total; var z = x.t.slice(0, 10); peZile[z] = (peZile[z] || 0) + x.total; });
+  var linii = Object.keys(peZile).sort().map(function(z){ return dataRo(z) + ": " + fmt(peZile[z]) + " lei"; });
+  raportText = "Raport drumuri (" + (de ? dataRo(de) : "inceput") + " - " + (pa ? dataRo(pa) : "azi") + "):\n"
+    + l.length + " curse · " + (Math.round(km * 10) / 10) + " km · " + min + " min pe drum\n"
+    + "Carburant: " + fmt(carb) + " lei · Uzura: " + fmt(uzu) + " lei · Timp: " + fmt(timp) + " lei\n"
+    + "TOTAL: " + fmt(total) + " lei\n" + linii.join("\n") + "\nScrie in contract. Hartia tine cu amandoi.";
+  box.innerHTML = "<p>" + raportText.replace(/\n/g, "<br />") + "</p>";
+}
+function copiazaRaport(){
+  if (!raportText){ alert("Fa mai intai raportul."); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(raportText).then(function(){ alert("Raportul a fost copiat."); });
+}
+document.addEventListener("DOMContentLoaded", renderCurse);
+</script>
+
 <section class="bb-cta"><div class="bb-cta-in"><h2>Ai o întrebare despre renovarea ta?</h2><p>Acest site este unul de informare: prețurile de aici sunt orientative, ca să îți poți planifica renovarea. Nu preluăm deloc lucrări. Florin răspunde însă la orice speță de renovare: dacă a întâlnit-o, povestește cum a fost; dacă nu, spune cum ar proceda el. Pentru un sfat, scrie-ne pe e-mail.</p><div class="bb-btns"><a class="bb-gold" href="mailto:contact@bb007.ro">Scrie-ne pe e-mail</a><a class="bb-ghost" href="index.html#intrebare">Pune o întrebare</a></div></div></section>
 <footer>
       <div class="wrap" style="display:block">

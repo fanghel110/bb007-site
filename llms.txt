@@ -71,7 +71,7 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 - [Altimetru și barometru](https://bb007.ro/altimetru-barometru.html): presiune în hPa și altitudine din barometrul telefonului (Chrome/Android) sau din GPS; puls de la senzor Bluetooth standard, unde browserul permite; pașii nu sunt accesibili din web.
 - [Sonometru](https://bb007.ro/sonometru.html): masurarea zgomotului in decibeli cu microfonul telefonului; orientativ, neetalonat, fara inregistrare.
 
-- [Calculator de drumuri pentru mester](https://bb007.ro/calculator-drumuri.html): costul deplasarilor la un proiect — carburant, uzura masinii si timpul pe drum; rezultatul iese ca linie de transport pentru deviz.
+- [Calculator de drumuri pentru mester](https://bb007.ro/calculator-drumuri.html): costul deplasarilor la un proiect — carburant, uzura masinii si timpul pe drum; rezultatul iese ca linie de transport pentru deviz. Plus inregistrarea curselor cu GPS (distanta, timp, cost), agenda curselor si raport pe perioada, totul in telefon; pentru navigatie si trafic trimite la Waze si Google Maps.
 - [Calculator de materiale](https://bb007.ro/calculator-materiale.html): necesarul unui proiect — placi cu pierderi incluse, adeziv, chit, vopsea si parchet, din suprafata si dimensiuni.
 - [Lista de cumparaturi si agenda](https://bb007.ro/lista-cumparaturi.html): necesarul proiectului pentru client si mester, cu cine cumpara fiecare produs, date de cumparare ordonate ca agenda (restante/azi/urmeaza), totaluri separate pe parti si descarcare in calendar (.ics); primeste pozitiile din calculatorul de materiale.
 - [Plan de placare](https://bb007.ro/plan-placare.html): cate placi intregi intra pe rand, cat se taie la margini si cum iese asezarea centrata, cu rostul inclus in calcul.
