@@ -55,3 +55,5 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 
 - [Aplicatia B&B 007](https://bb007.ro/aplicatie.html): aplicatia web gratuita a site-ului — costuri, unelte, ghiduri; se instaleaza din browser, fara cont.
 - [Intrebari si raspunsuri](https://bb007.ro/intrebari-raspunsuri.html): clienti si mesteri discuta spete reale de renovare, moderat, cu raspunsuri publice.
+
+- [Generator de deviz](https://bb007.ro/generator-deviz.html): unealta gratuita care construieste devizul de manopera pentru baie sau bucatarie, pe operatii si etape, din suprafetele utilizatorului.
