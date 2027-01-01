@@ -192,3 +192,9 @@ Mesajele trimise prin formularele site-ului sunt moderate înainte de orice publ
 
 ## Conținut copiat
 Dacă ai găsit conținutul nostru copiat fără sursă, te rugăm să ne scrii la contact@bb007.ro.
+
+## Aplicatia B&B 007
+https://bb007.ro/aplicatie.html — aplicatia web gratuita a site-ului: preturi orientative 2027, calculator de costuri, lista de verificare, ghiduri si sectiunea de intrebari si raspunsuri. Se instaleaza din browser, fara cont si fara date personale.
+
+## Intrebari si raspunsuri
+https://bb007.ro/intrebari-raspunsuri.html — clienti si mesteri discuta spete reale de renovare; intrebarile si raspunsurile sunt moderate si publice; se publica doar numele si textul, niciodata datele de contact.
