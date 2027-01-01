@@ -232,4 +232,7 @@
   <url><loc>https://bb007.ro/sonometru.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bb007.ro/calculator-drumuri.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bb007.ro/intelegere.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bb007.ro/calculator-materiale.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bb007.ro/lista-cumparaturi.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bb007.ro/plan-placare.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

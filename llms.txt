@@ -70,5 +70,8 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 - [Sonometru](https://bb007.ro/sonometru.html): masurarea zgomotului in decibeli cu microfonul telefonului; orientativ, neetalonat, fara inregistrare.
 
 - [Calculator de drumuri pentru mester](https://bb007.ro/calculator-drumuri.html): costul deplasarilor la un proiect — carburant, uzura masinii si timpul pe drum; rezultatul iese ca linie de transport pentru deviz.
+- [Calculator de materiale](https://bb007.ro/calculator-materiale.html): necesarul unui proiect — placi cu pierderi incluse, adeziv, chit, vopsea si parchet, din suprafata si dimensiuni.
+- [Lista de cumparaturi](https://bb007.ro/lista-cumparaturi.html): necesarul proiectului de bifat la magazin, cu total estimat; primeste pozitiile din calculatorul de materiale.
+- [Plan de placare](https://bb007.ro/plan-placare.html): cate placi intregi intra pe rand, cat se taie la margini si cum iese asezarea centrata, cu rostul inclus in calcul.
 
 - [Intelegerea respectata](https://bb007.ro/intelegere.html): clientul si mesterul semnaleaza daca intelegerea se respecta — lucrari extra notate cand apar, cu suma si confirmarea ambelor parti, si lucrari la care s-a renuntat; situatia se trimite celeilalte parti.
