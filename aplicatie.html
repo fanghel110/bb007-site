@@ -498,6 +498,40 @@
         <div class="bb-scurt" style="max-width:880px;margin:0 auto 8px;padding:16px 20px;border:1px solid #B6935B;border-radius:12px">
           <p style="margin:0"><strong>RĂSPUNS SCURT:</strong> aplicația B&amp;B 007 e gratuită, merge pe orice telefon sau calculator, nu cere cont și nu strânge date personale. Conține prețurile orientative 2027, calculatorul de costuri, lista de verificare, ghidurile de renovare și secțiunea de întrebări și răspunsuri între clienți și meșteri.</p>
         </div>
+        
+        <div id="bbInstall" style="max-width:880px;margin:14px auto;padding:20px;border:2px solid #B6935B;border-radius:14px;background:#1d1d1b">
+          <div id="bbFbNote" style="display:none;margin:0 0 14px;padding:12px 14px;border:1px solid #B6935B;border-radius:10px">
+            <p style="margin:0"><strong>Ești în browserul Facebook.</strong> De aici instalarea nu merge. Apasă <strong>⋯</strong> din colțul paginii, apoi <strong>„Deschide în browser"</strong> (Safari sau Chrome) — și revino pe pagina asta.</p>
+          </div>
+          <p id="bbInstalled" style="display:none;margin:0;font-size:18px"><strong>✓ Aplicația e deja instalată pe acest aparat.</strong> O găsești pe ecranul principal, cu sigla B&amp;B 007.</p>
+          <button id="bbInstallBtn" type="button" style="display:block;width:100%;padding:16px;border:0;border-radius:999px;background:#B6935B;color:#161615;font-size:19px;font-weight:700;cursor:pointer">Instalează aplicația B&amp;B 007</button>
+          <div id="bbIosSteps" style="display:none;margin-top:16px">
+            <p style="margin:0 0 10px"><strong>Pe iPhone sunt trei apăsări</strong> (Apple nu lasă instalarea la un singur buton):</p>
+            <p style="margin:8px 0;font-size:17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B6935B" stroke-width="2" style="vertical-align:-4px"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg> <strong>1.</strong> Apasă <strong>Partajare</strong>, în bara de jos a Safari (pe noul Safari: meniul ≡, apoi „Partajați").</p>
+            <p style="margin:8px 0;font-size:17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B6935B" stroke-width="2" style="vertical-align:-4px"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg> <strong>2.</strong> Derulează lista și apasă <strong>„Adaugă pe ecranul principal"</strong>.</p>
+            <p style="margin:8px 0;font-size:17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B6935B" stroke-width="2" style="vertical-align:-4px"><path d="M4 12l6 6L20 6"/></svg> <strong>3.</strong> Apasă <strong>„Adaugă"</strong> — sigla B&amp;B 007 apare pe ecran.</p>
+          </div>
+          <p id="bbAndroidNote" style="display:none;margin:12px 0 0">Dacă butonul nu deschide fereastra de instalare: meniul <strong>⋮</strong> din Chrome → <strong>„Instalează aplicația"</strong>.</p>
+        </div>
+        <script>
+        (function(){
+          var ua = navigator.userAgent || "";
+          var inApp = /FBAN|FBAV|Instagram/.test(ua);
+          var isIOS = /iPhone|iPad|iPod/.test(ua);
+          var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+          var btn = document.getElementById("bbInstallBtn");
+          if (inApp) document.getElementById("bbFbNote").style.display = "block";
+          if (standalone) { btn.style.display = "none"; document.getElementById("bbInstalled").style.display = "block"; return; }
+          var deferred = null;
+          window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred = e; });
+          btn.addEventListener("click", function(){
+            if (deferred) { deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; }); return; }
+            if (isIOS) { var s = document.getElementById("bbIosSteps"); s.style.display = "block"; s.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+            var n = document.getElementById("bbAndroidNote"); n.style.display = "block"; n.scrollIntoView({behavior:"smooth", block:"center"});
+          });
+          if (isIOS && !inApp) document.getElementById("bbIosSteps").style.display = "block";
+        })();
+        </script>
         <h2>Uneltele din aplicație</h2>
         <p><a href="costuri-renovare-2027.html"><strong>Prețuri orientative 2027</strong></a> — cât costă o baie, o bucătărie sau o mansardă, pe orașe și pe niveluri de finisaj, cu prețurile desfăcute pe operații.</p>
         <p><a href="lista-verificare.html"><strong>Lista de verificare a renovării</strong></a> — 92 de puncte de bifat înainte și în timpul lucrării; se poate și descărca în PDF, gratis, fără înscriere.</p>
