@@ -159,6 +159,10 @@
   "mainEntityOfPage": "https://bb007.ro/baza-intelegerii.html"
 }
 </script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#161615">
+<link rel="alternate" type="application/rss+xml" title="B&B 007 — Blog" href="/feed.xml">
 </head>
   <body>
     <div class="wrap">
@@ -339,5 +343,21 @@
 .insp-wide img{height:340px}
 </style>
 <div class="bb-bar"><a class="bb-call" href="mailto:contact@bb007.ro">Scrie-ne pe e-mail</a><a class="bb-form" href="index.html#intrebare">Pune o întrebare</a></div>
-<style>.bb-share{max-width:880px;margin:26px auto;padding:16px 20px;border:1px solid #B6935B;border-radius:12px;background:#161615;color:#D8C9AE;text-align:center;font-family:inherit}.bb-share p{margin:0 0 10px;font-size:15px}.bb-share a{display:inline-block;margin:3px 5px;padding:8px 14px;border:1px solid #B6935B;border-radius:999px;color:#D8C9AE;text-decoration:none;font-size:14px}.bb-share a:hover{background:#B6935B;color:#161615}</style><div class="bb-share"><p>Ți-a fost de folos pagina? Dă-o mai departe:</p><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbb007.ro%2Fbaza-intelegerii.html" target="_blank" rel="noopener">Facebook</a><a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fbb007.ro%2Fbaza-intelegerii.html&media=https%3A%2F%2Fbb007.ro%2Fimg%2Fog.jpg&description=Baza%20%C3%AEn%C8%9Belegerii%3A%20principiile%20B%26amp%3BB%20007%20%E2%80%94%20B%26amp%3BB%20007" target="_blank" rel="noopener">Pinterest</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbb007.ro%2Fbaza-intelegerii.html&text=Baza%20%C3%AEn%C8%9Belegerii%3A%20principiile%20B%26amp%3BB%20007%20%E2%80%94%20B%26amp%3BB%20007" target="_blank" rel="noopener">X</a></div></body>
+<style>.bb-share{max-width:880px;margin:26px auto;padding:16px 20px;border:1px solid #B6935B;border-radius:12px;background:#161615;color:#D8C9AE;text-align:center;font-family:inherit}.bb-share p{margin:0 0 10px;font-size:15px}.bb-share a{display:inline-block;margin:3px 5px;padding:8px 14px;border:1px solid #B6935B;border-radius:999px;color:#D8C9AE;text-decoration:none;font-size:14px}.bb-share a:hover{background:#B6935B;color:#161615}</style><div class="bb-share"><p>Ți-a fost de folos pagina? Dă-o mai departe:</p><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbb007.ro%2Fbaza-intelegerii.html" target="_blank" rel="noopener">Facebook</a><a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fbb007.ro%2Fbaza-intelegerii.html&media=https%3A%2F%2Fbb007.ro%2Fimg%2Fog.jpg&description=Baza%20%C3%AEn%C8%9Belegerii%3A%20principiile%20B%26amp%3BB%20007%20%E2%80%94%20B%26amp%3BB%20007" target="_blank" rel="noopener">Pinterest</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbb007.ro%2Fbaza-intelegerii.html&text=Baza%20%C3%AEn%C8%9Belegerii%3A%20principiile%20B%26amp%3BB%20007%20%E2%80%94%20B%26amp%3BB%20007" target="_blank" rel="noopener">X</a></div><div id="bbA2hs" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#161615;color:#D8C9AE;border:1px solid #B6935B;border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.45)">
+<div style="display:flex;gap:10px;align-items:center">
+<img src="/icon-192.png" alt="" style="width:38px;height:38px;border-radius:9px">
+<div style="flex:1;font-size:14px;line-height:1.35"><strong style="color:#fff">B&amp;B 007 pe ecranul telefonului</strong><br><span id="bbA2hsTxt">Sfaturi și prețuri orientative, la un atins distanță.</span></div>
+<button id="bbA2hsBtn" style="background:#B6935B;color:#161615;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer">Adaugă</button>
+<button id="bbA2hsX" aria-label="Închide" style="background:transparent;color:#D8C9AE;border:0;font-size:18px;cursor:pointer;padding:4px">×</button>
+</div></div>
+<script>
+(function(){var bar=document.getElementById('bbA2hs');if(!bar)return;if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)return;try{if(sessionStorage.getItem('bbA2hsX'))return;}catch(e){}
+var dp=null;function show(){bar.style.display='block';}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show();});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)){document.getElementById('bbA2hsTxt').textContent='Apasă Partajează, apoi „Adaugă pe ecranul principal" — sfaturile rămân la un atins distanță.';document.getElementById('bbA2hsBtn').style.display='none';show();}
+document.getElementById('bbA2hsX').addEventListener('click',function(){bar.style.display='none';try{sessionStorage.setItem('bbA2hsX','1');}catch(e){}});
+document.getElementById('bbA2hsBtn').addEventListener('click',function(){if(dp){dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null;});}});
+})();
+</script>
+</body>
 </html>
