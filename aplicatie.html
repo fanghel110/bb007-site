@@ -534,6 +534,57 @@
           if (isIOS && !inApp) document.getElementById("bbIosSteps").style.display = "block";
         })();
         </script>
+        <div id="bbNotif" style="max-width:880px;margin:14px auto;padding:20px;border:2px solid #B6935B;border-radius:14px;background:#1d1d1b">
+          <p style="margin:0 0 6px;font-size:19px"><strong>🔔 Noutăți</strong> <span id="bbBadge" style="display:none;background:#B6935B;color:#161615;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;vertical-align:2px"></span></p>
+          <div id="bbNoutatiList" style="margin:8px 0 4px"></div>
+          <button id="bbNotifBtn" type="button" style="display:block;width:100%;padding:13px;border:0;border-radius:999px;background:#B6935B;color:#161615;font-size:16px;font-weight:700;cursor:pointer">Pornește notificările</button>
+          <p style="margin:12px 0 0;font-size:14.5px">Notificările apar pe telefonul tău când deschizi aplicația și găsește ceva nou: un articol, un sfat de duminică, o unealtă nouă. Site-ul nu are server și nu strânge date — totul rămâne pe telefonul tău.</p>
+          <p style="margin:10px 0 0;font-size:14.5px">Vrei alarma în fiecare duminică dimineață, chiar fără să deschizi aplicația? <a href="sfat-duminica.ics" style="color:#D8C9AE;font-weight:700">Adaugă „Sfatul de duminică" în calendarul telefonului</a> — o singură apăsare, apoi telefonul te anunță singur, săptămânal.</p>
+        </div>
+        <script>
+        (function(){
+          var list = document.getElementById("bbNoutatiList"), badge = document.getElementById("bbBadge"), btn = document.getElementById("bbNotifBtn");
+          function vazute(){ try { return JSON.parse(localStorage.getItem("bb007vazute") || "[]"); } catch(e){ return []; } }
+          function notificate(){ try { return JSON.parse(localStorage.getItem("bb007notificate") || "[]"); } catch(e){ return []; } }
+          function stareBtn(){
+            if (!("Notification" in window)) { btn.textContent = "Telefonul nu acceptă notificări din browser"; btn.disabled = true; return; }
+            if (Notification.permission === "granted") { btn.textContent = "✓ Notificările sunt pornite"; btn.disabled = true; }
+            else if (Notification.permission === "denied") { btn.textContent = "Notificările sunt oprite din setările telefonului"; btn.disabled = true; }
+          }
+          btn.addEventListener("click", function(){
+            if (!("Notification" in window)) return;
+            Notification.requestPermission().then(function(){ stareBtn(); verifica(true); });
+          });
+          function verifica(laCerere){
+            fetch("noutati.json", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(j){
+              var v = vazute(), nf = notificate(), noi = [];
+              list.innerHTML = "";
+              (j.noutati || []).slice().sort(function(a,b){ return a.data < b.data ? 1 : -1; }).slice(0, 5).forEach(function(n){
+                var eNou = v.indexOf(n.id) === -1;
+                if (eNou) noi.push(n);
+                var p = document.createElement("p");
+                p.style.cssText = "margin:0 0 8px;font-size:16px";
+                p.innerHTML = (eNou ? "<strong style=\"color:#B6935B\">NOU · </strong>" : "") + "<a href=\"" + n.url + "\" style=\"color:#D8C9AE;font-weight:700\">" + n.titlu + "</a> <span style=\"color:#b9b2a2;font-size:13.5px\">(" + n.data + ")</span>";
+                list.appendChild(p);
+              });
+              if (noi.length) { badge.textContent = noi.length + (noi.length === 1 ? " noutate" : " noutăți"); badge.style.display = "inline-block"; }
+              if (("Notification" in window) && Notification.permission === "granted" && ("serviceWorker" in navigator)) {
+                var deTrimis = noi.filter(function(n){ return nf.indexOf(n.id) === -1; });
+                if (deTrimis.length) {
+                  navigator.serviceWorker.ready.then(function(reg){
+                    var n0 = deTrimis[0];
+                    reg.showNotification("B&B 007 — " + n0.titlu, {body: "Deschide aplicația ca să-l citești.", icon: "/icon-192.png", data: {url: n0.url}});
+                    localStorage.setItem("bb007notificate", JSON.stringify(nf.concat(deTrimis.map(function(n){ return n.id; }))));
+                  });
+                }
+              }
+              var toate = vazute().concat(noi.map(function(n){ return n.id; }));
+              localStorage.setItem("bb007vazute", JSON.stringify(toate));
+            }).catch(function(){ list.innerHTML = "<p style=\"margin:0;font-size:15px\">Noutățile se încarcă la următoarea deschidere cu internet.</p>"; });
+          }
+          stareBtn(); verifica(false);
+        })();
+        </script>
         <h2 id="unelte">Uneltele din aplicație</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px;margin:0 auto">
           <a href="calculator-materiale.html" style="display:flex;flex-direction:column;align-items:center;gap:9px;padding:26px 14px 20px;background:#B6935B;border-radius:16px;text-decoration:none;color:#161615;text-align:center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#161615" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 21 7.5v9L12 21.5 3 16.5v-9Z"/><path d="M3 7.5 12 12.5 21 7.5"/><path d="M12 12.5v9"/></svg><strong style="font-size:18px;line-height:1.25">Calculator de materiale</strong><span style="font-size:13.5px;color:#453a26;line-height:1.35">Plăci, adeziv, chit, vopsea, parchet: cât cumperi</span></a>

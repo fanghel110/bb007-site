@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//bb007.ro//sfatul-de-duminica//RO
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sfat-duminica@bb007.ro
+DTSTART;TZID=Europe/Bucharest:20270103T090000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Sfatul de duminică — B&B 007
+DESCRIPTION:Un sfat practic despre renovări, în fiecare duminică dimineață, pe blogul B&B 007: https://bb007.ro/blog.html — Nu preluăm deloc lucrări. Scrie în contract. Hârtia ține cu amândoi.
+URL:https://bb007.ro/blog.html
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Sfatul de duminică — B&B 007
+END:VALARM
+END:VEVENT
+END:VCALENDAR

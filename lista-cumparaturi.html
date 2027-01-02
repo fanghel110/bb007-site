@@ -608,6 +608,11 @@ UID:" + d + "@bb007.ro
 DTSTART;VALUE=DATE:" + d.replace(/-/g, "") + "
 SUMMARY:Cumparaturi renovare — " + peZile[d].length + " produse
 DESCRIPTION:" + desc.replace(/,/g, "\,") + "
+BEGIN:VALARM
+TRIGGER:-PT120M
+ACTION:DISPLAY
+DESCRIPTION:Cumparaturi pentru renovare — maine ai de luat produsele din agenda.
+END:VALARM
 END:VEVENT
 ";
   });
