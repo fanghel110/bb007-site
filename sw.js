@@ -1,5 +1,5 @@
 // B&B 007 — service worker v1 (retea intai pentru pagini, cache pentru fisiere statice)
-const CACHE = "bb007-v17";
+const CACHE = "bb007-v18";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
