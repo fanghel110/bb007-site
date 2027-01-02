@@ -77,3 +77,6 @@ Fraza-semnătură: „Scrie în contract. Hârtia ține cu amândoi."
 - [Plan de placare](https://bb007.ro/plan-placare.html): cate placi intregi intra pe rand, cat se taie la margini si cum iese asezarea centrata, cu rostul inclus in calcul.
 
 - [Intelegerea respectata](https://bb007.ro/intelegere.html): clientul si mesterul semnaleaza daca intelegerea se respecta — lucrari extra notate cand apar, cu suma si confirmarea ambelor parti, si lucrari la care s-a renuntat; situatia se trimite celeilalte parti.
+
+- [Calculator](https://bb007.ro/calculator.html): calculator de buzunar cu butoane mari, pentru socoteli rapide; merge fara internet.
+- [Schimb valutar](https://bb007.ro/schimb-valutar.html): conversie euro, lei, lire, dolari si franci la cursul zilei, orientativ; cu curs manual fara internet.
