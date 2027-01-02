@@ -476,7 +476,7 @@
         <div class="hero-copy">
           <hr class="rule" />
           <h1>Calculator de drumuri — <em>pentru meșter: cât te costă drumul la lucrare</em></h1>
-          <p class="lede">Introduci distanța, zilele de lucrare, mașina și consumul ei — și afli costul adevărat al drumurilor: carburant, uzură și timpul tău pe drum. Rezultatul iese ca linie de transport, gata de pus în deviz. Sau apeși „Pornește cursa” și GPS-ul telefonului înregistrează drumul făcut, cu distanță, timp și cost — cursele rămân în agendă și ies raport pe orice perioadă.</p>
+          <p class="lede">Introduci distanța, zilele de lucrare, mașina și consumul ei — și afli costul adevărat al drumurilor: carburant, uzură și timpul tău pe drum. Rezultatul iese ca linie de transport, gata de pus în deviz. Deschizi Waze chiar din pagină, cu adresa lucrării gata scrisă, iar la sosire introduci kilometrii făcuți — sau apeși „Pornește cursa” și GPS-ul telefonului înregistrează drumul — cursele rămân în agendă și ies raport pe orice perioadă.</p>
         </div>
       </div>
     </section>
@@ -503,9 +503,17 @@
         </div>
 <div style="max-width:880px;margin:0 auto">
 <h2>Înregistrează cursa cu GPS</h2>
-<p>Pentru navigație, trafic, gropi și poliție, folosește aplicațiile făcute pentru asta — pagina noastră nu le copiază:</p>
-<p style="margin:12px 0"><a class="btn btn-gold" href="https://waze.com/ul" target="_blank" rel="noopener">Deschide Waze</a> <a class="btn btn-ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">Deschide Google Maps</a></p>
-<p>Pentru evidența ta, înregistrarea e aici: apeși la plecare, apeși la sosire. Pagina măsoară distanța și timpul din GPS, le prețuiește cu consumul, prețul carburantului, uzura și tariful tău de mai sus, și salvează cursa în agenda de mai jos — totul în telefonul tău, fără cont și fără trimitere undeva. Ține pagina deschisă în timpul cursei și acordă permisiunea de locație.</p>
+<p>Scrie adresa lucrării și apasă butonul: se deschide Waze, aplicația de navigație, cu ruta gata pornită spre adresă — trafic, gropi și poliție le vezi acolo, ca până acum.</p>
+<p><label>Adresa lucrării (destinația)<br /><input id="dDest" type="text" placeholder="ex.: Strada Păcurari 12, Iași" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+<p style="margin:12px 0"><button type="button" class="btn btn-gold" onclick="navWaze()">Navighează cu Waze</button> <button type="button" class="btn btn-ghost" onclick="navMaps()">Google Maps</button></p>
+<p>Waze nu trimite datele cursei înapoi către nicio pagină web — asta nu o poate face nimeni. De aceea, la sosire, faci un singur pas: Waze și bordul mașinii îți arată kilometrii făcuți; îi scrii aici, iar pagina îți calculează costul (carburant, uzură, timpul tău, cu cifrele de mai sus) și salvează cursa în agenda de mai jos.</p>
+<h3 style="margin-top:20px">La sosire: salvează cursa din Waze</h3>
+<p><label>Kilometri făcuți (din Waze sau de pe bord)<br /><input id="cKmManual" type="number" min="0" step="0.1" placeholder="ex.: 24,5" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+<p><label>Timpul pe drum (minute, opțional)<br /><input id="cMinManual" type="number" min="0" step="1" placeholder="ex.: 35" style="width:100%;padding:12px;margin-top:4px;font-size:17px" /></label></p>
+<p><button type="button" class="btn btn-gold" onclick="salveazaManual()">Salvează cursa și calculează costul</button></p>
+<p id="cManualStare" style="font-size:14px;color:#b6ae9c"></p>
+<h3 style="margin-top:22px">Sau înregistrează cu GPS-ul paginii</h3>
+<p>Apeși la plecare, apeși la sosire: pagina măsoară distanța și timpul din GPS și salvează cursa în aceeași agendă — totul în telefonul tău, fără cont. Ține pagina deschisă în timpul cursei și acordă permisiunea de locație.</p>
 <p style="margin-top:14px"><button type="button" class="btn btn-gold" id="btnCursa" onclick="pornesteOpreste()">Pornește cursa</button></p>
 <p style="font-size:22px">Distanță: <strong id="cKm">0,0 km</strong> · Timp: <strong id="cTimp">0 min</strong></p>
 <p id="cStare" style="font-size:14px;color:#b6ae9c"></p>
@@ -525,7 +533,7 @@
         <h3>Clientul acceptă o linie de transport în deviz?</h3>
         <p>Mai ușor decât o sumă rotundă fără explicație: linia arată kilometrii, zilele și calculul. Transparența liniștește ambele părți — scrie în contract, hârtia ține cu amândoi.</p>
         <h3>Înlocuiește aplicația asta pe Waze?</h3>
-<p>Nu, și nici nu încearcă: navigația cu trafic în timp real, gropi și poliție cere o rețea de milioane de șoferi — pentru asta ai butoanele Waze și Google Maps mai sus. Aplicația noastră face ce nu face Waze: ține evidența curselor tale, cu costuri, în agenda ta, și scoate raportul pe perioadă.</p>
+<p>Nu, și nici nu încearcă: navigația cu trafic în timp real, gropi și poliție cere o rețea de milioane de șoferi — pentru asta butonul de mai sus deschide Waze direct pe adresa lucrării tale. Ce nu face Waze face pagina: îți calculează costul cursei și ține evidența în agenda ta, cu raport pe perioadă. Waze nu trimite datele cursei către pagini web, de aceea kilometrii îi introduci tu la sosire, dintr-o privire — îi vezi în Waze sau pe bord.</p>
 <h3>Cât de exactă e distanța din GPS?</h3>
 <p>Orientativă: depinde de semnalul GPS al telefonului. În oraș, printre clădiri, poate sări cu câțiva metri pe punct; pagina ignoră punctele imprecise. Pentru evidența costurilor e suficientă; pentru măsurători oficiale rămâne kilometrajul mașinii.</p>
 <p style="margin-top:22px"><em>Scrie în contract. Hârtia ține cu amândoi.</em></p>
@@ -610,6 +618,30 @@ function opreste(){
   document.getElementById("cStare").textContent = "Cursa a fost salvata in agenda de mai jos.";
   renderCurse();
 }
+function navWaze(){
+  var d = document.getElementById("dDest").value.trim();
+  var u = d ? "https://waze.com/ul?q=" + encodeURIComponent(d) + "&navigate=yes" : "https://waze.com/ul";
+  window.open(u, "_blank");
+}
+function navMaps(){
+  var d = document.getElementById("dDest").value.trim();
+  var u = d ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(d) : "https://www.google.com/maps";
+  window.open(u, "_blank");
+}
+function salveazaManual(){
+  var km = parseFloat((document.getElementById("cKmManual").value || "").replace(",", ".")) || 0;
+  var min = parseInt(document.getElementById("cMinManual").value, 10) || 0;
+  var st = document.getElementById("cManualStare");
+  if (km <= 0){ st.textContent = "Scrie întâi kilometrii făcuți."; return; }
+  var consum = val("dConsum"), pret = val("dPret"), tarif = val("dTarif"), uzuraKm = val("dUzura");
+  var carb = km * consum / 100 * pret, uzu = km * uzuraKm, timpLei = min / 60 * tarif;
+  var l = cLoad();
+  l.push({t: new Date().toISOString(), km: Math.round(km * 10) / 10, min: min,
+          carb: Math.round(carb), uzu: Math.round(uzu), timp: Math.round(timpLei), total: Math.round(carb + uzu + timpLei), manual: 1});
+  cSave(l);
+  st.textContent = "Cursa a fost salvată în agenda de mai jos, cu costul calculat.";
+  renderCurse();
+}
 function dataRo(iso){ var p = iso.slice(0, 10).split("-"); return p[2] + "." + p[1] + "." + p[0]; }
 function renderCurse(){
   var l = cLoad(), box = document.getElementById("curseLista");
@@ -619,7 +651,7 @@ function renderCurse(){
   items.forEach(function(it){
     var x = it.x, z = x.t.slice(0, 10);
     if (z !== zi){ zi = z; html += '<h3 style="margin:16px 0 8px">' + dataRo(x.t) + "</h3>"; }
-    html += '<p style="display:flex;gap:10px;align-items:center;border:1px solid #B6935B;border-radius:10px;padding:10px 12px"><span style="flex:1"><strong>' + String(x.km).replace(".", ",") + " km</strong> · " + x.min + " min · cost " + fmt(x.total) + " lei<br />"
+    html += '<p style="display:flex;gap:10px;align-items:center;border:1px solid #B6935B;border-radius:10px;padding:10px 12px"><span style="flex:1"><strong>' + String(x.km).replace(".", ",") + " km</strong> · " + x.min + " min · cost " + fmt(x.total) + " lei" + (x.manual ? " · km din Waze/bord" : "") + "<br />"
       + '<span style="font-size:14px;color:#b6ae9c">carburant ' + fmt(x.carb) + " lei · uzura " + fmt(x.uzu) + " lei · timp " + fmt(x.timp) + " lei</span></span>"
       + '<button type="button" onclick="stergeCursa(' + it.i + ')" style="padding:8px 12px">✕</button></p>';
   });
